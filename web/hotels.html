@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport: telefonda sayfanın ekran genişliğine göre ölçeklenmesi için şart -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Antalya bölgesindeki otelleri bölge, fiyat ve yıldız sayısına göre filtrele; seçtiğin tarihlerde müsait olanları gör.">
+  <meta name="theme-color" content="#0e6a6e">
+  <title>Oteller · Konaklio</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Önce Bootstrap ve ikonlar, en son kendi stilimiz (böylece onları ezebilir) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
+
+  <!-- ===== NAVBAR: tüm sayfalarda aynı. Telefonda hamburger menüye dönüşür (navbar-expand-lg) ===== -->
+  <header>
+    <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Ana menü">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0e6a6e"/>
+            <circle cx="20" cy="17.5" r="7.5" fill="#df6236"/>
+            <rect x="0" y="24" width="40" height="16" fill="#0e6a6e"/>
+            <path d="M6 26.5c3.5 0 3.5-2.5 7-2.5s3.5 2.5 7 2.5 3.5-2.5 7-2.5 3.5 2.5 7 2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M10 32c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" stroke="#f8f3ea" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Konaklio<span class="brand-dot">.</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="hotels.html">Oteller</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">Hakkımızda</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a class="nav-user" href="dashboard.html">
+              <span class="avatar">DA</span>
+              Panelim
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="icerik">
+
+    <!-- ===== SAYFA BAŞLIĞI + breadcrumb (Bootstrap) ===== -->
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Oteller</li>
+          </ol>
+        </nav>
+        <h1>Antalya'daki <em class="accent">oteller</em></h1>
+        <p>14 – 18 Nisan 2027 · 4 gece · 2 yetişkin için müsaitlik gösteriliyor.</p>
+
+        <!-- Kısa arama çubuğu: tarih ve kişi sayısını burada da değiştirebilirsin -->
+        <form class="search-card mt-4 p-3" action="hotels.html" method="get" aria-label="Aramayı güncelle">
+          <div class="row g-2 align-items-stretch">
+            <div class="col-md-6 col-lg-3">
+              <div class="search-field">
+                <label class="form-label" for="hKonum">Nereye?</label>
+                <select class="form-select" id="hKonum" name="konum">
+                  <option value="">Tüm Antalya</option>
+                  <option value="side">Side</option>
+                  <option value="kas">Kaş</option>
+                  <option value="kemer">Kemer</option>
+                  <option value="alanya">Alanya</option>
+                  <option value="manavgat">Manavgat</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+              <div class="search-field">
+                <label class="form-label" for="hGiris">Giriş</label>
+                <input class="form-control" type="date" id="hGiris" name="giris" value="2027-04-14">
+              </div>
+            </div>
+            <div class="col-6 col-md-3 col-lg-2">
+              <div class="search-field">
+                <label class="form-label" for="hCikis">Çıkış</label>
+                <input class="form-control" type="date" id="hCikis" name="cikis" value="2027-04-18">
+              </div>
+            </div>
+            <div class="col-6 col-lg-2">
+              <div class="search-field">
+                <label class="form-label" for="hKisi">Kişi</label>
+                <input class="form-control" type="number" id="hKisi" name="kisi" value="2" min="1" max="10">
+              </div>
+            </div>
+            <div class="col-6 col-lg-3">
+              <button class="btn btn-sea w-100 h-100 btn-search" type="submit"><i class="bi bi-arrow-repeat me-1"></i> Güncelle</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- ===== FİLTRE PANELİ =====
+               offcanvas-lg: masaüstünde solda sabit durur, telefonda/tablette
+               "Filtrele" butonuyla soldan kayarak açılır (Bootstrap 5.3 offcanvas). -->
+          <aside class="col-lg-3">
+            <button class="btn btn-outline-sea w-100 d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtreler" aria-controls="filtreler">
+              <i class="bi bi-sliders me-1"></i> Filtrele ve sırala
+            </button>
+
+            <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filtreler" aria-labelledby="filtrelerBaslik">
+              <div class="offcanvas-header">
+                <h2 class="offcanvas-title h5" id="filtrelerBaslik">Filtreler</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filtreler" aria-label="Kapat"></button>
+              </div>
+              <div class="offcanvas-body">
+                <form class="filter-card w-100" action="hotels.html" method="get">
+                  <div class="d-none d-lg-flex justify-content-between align-items-center mb-2">
+                    <h2 class="mb-0">Filtreler</h2>
+                    <a class="small fw-bold" href="hotels.html">Temizle</a>
+                  </div>
+
+                  <!-- Bölge: checkbox listesi -->
+                  <fieldset class="filter-group">
+                    <legend>Bölge</legend>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="fSide" name="bolge" value="side" checked>
+                      <label class="form-check-label" for="fSide">Side <span>14</span></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="fKas" name="bolge" value="kas" checked>
+                      <label class="form-check-label" for="fKas">Kaş <span>18</span></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="fKemer" name="bolge" value="kemer">
+                      <label class="form-check-label" for="fKemer">Kemer <span>22</span></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="fAlanya" name="bolge" value="alanya">
+                      <label class="form-check-label" for="fAlanya">Alanya <span>31</span></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="fManavgat" name="bolge" value="manavgat">
+                      <label class="form-check-label" for="fManavgat">Manavgat <span>27</span></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="fKaleici" name="bolge" value="kaleici">
+                      <label class="form-check-label" for="fKaleici">Kaleiçi <span>24</span></label>
+                    </div>
+                  </fieldset>
+
+                  <!-- Fiyat: range (kaydırıcı) + min/maks kutuları -->
+                  <fieldset class="filter-group">
+                    <legend>Gecelik fiyat</legend>
+                    <label class="visually-hidden" for="fFiyat">En yüksek gecelik fiyat</label>
+                    <input type="range" class="form-range" id="fFiyat" name="maks" min="1000" max="15000" step="250" value="7000">
+                    <div class="row g-2 mt-1">
+                      <div class="col-6">
+                        <label class="form-label small mb-1" for="fMin">En az (₺)</label>
+                        <input class="form-control form-control-sm" type="number" id="fMin" name="min" value="1500" min="0" step="250">
+                      </div>
+                      <div class="col-6">
+                        <label class="form-label small mb-1" for="fMaks">En çok (₺)</label>
+                        <input class="form-control form-control-sm" type="number" id="fMaks" name="maks2" value="7000" min="0" step="250">
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <!-- Yıldız: checkbox -->
+                  <fieldset class="filter-group">
+                    <legend>Yıldız sayısı</legend>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="f5" name="yildiz" value="5" checked>
+                      <label class="form-check-label" for="f5"><span class="stars">★★★★★</span> <span>32</span></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="f4" name="yildiz" value="4" checked>
+                      <label class="form-check-label" for="f4"><span class="stars">★★★★</span> <span>51</span></label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="f3" name="yildiz" value="3">
+                      <label class="form-check-label" for="f3"><span class="stars">★★★</span> <span>37</span></label>
+                    </div>
+                  </fieldset>
+
+                  <!-- Müsaitlik: switch -->
+                  <fieldset class="filter-group">
+                    <legend>Müsaitlik</legend>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="fMusait" name="musait" checked>
+                      <label class="form-check-label" for="fMusait">Yalnızca müsait oteller</label>
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" role="switch" id="fIptal" name="iptal">
+                      <label class="form-check-label" for="fIptal">Ücretsiz iptal</label>
+                    </div>
+                  </fieldset>
+
+                  <!-- Pansiyon tipi: radio -->
+                  <fieldset class="filter-group">
+                    <legend>Pansiyon</legend>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="pansiyon" id="pHepsi" value="" checked>
+                      <label class="form-check-label" for="pHepsi">Hepsi</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="pansiyon" id="pKahvalti" value="kahvalti">
+                      <label class="form-check-label" for="pKahvalti">Oda + kahvaltı</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="pansiyon" id="pHerSey" value="hersey">
+                      <label class="form-check-label" for="pHerSey">Her şey dahil</label>
+                    </div>
+                  </fieldset>
+
+                  <button class="btn btn-coral w-100 mt-2" type="submit">Filtreleri uygula</button>
+                </form>
+              </div>
+            </div>
+          </aside>
+
+          <!-- ===== SONUÇLAR ===== -->
+          <div class="col-lg-9">
+            <div class="results-bar">
+              <div>
+                <h2>9 otel bulundu</h2>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <span class="chip"><i class="bi bi-geo-alt"></i> Side</span>
+                  <span class="chip"><i class="bi bi-geo-alt"></i> Kaş</span>
+                  <span class="chip"><i class="bi bi-star"></i> 4–5 yıldız</span>
+                  <span class="chip"><i class="bi bi-cash-coin"></i> ₺1.500 – ₺7.000</span>
+                </div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <label class="form-label mb-0 text-nowrap" for="siralama">Sırala:</label>
+                <select class="form-select" id="siralama" name="sirala">
+                  <option>Önerilen</option>
+                  <option>Fiyat (artan)</option>
+                  <option>Fiyat (azalan)</option>
+                  <option>Misafir puanı</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row g-4">
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/otel-lavanta-koyu.jpg" alt="Lavanta Koyu Resort'un denize sıfır havuzu ve şezlongları" loading="lazy">
+                  <span class="media-tag tag-coral">%5 erken rezervasyon</span>
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Side, Manavgat</span>
+                    <span class="stars" role="img" aria-label="5 yıldızlı">★★★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Lavanta Koyu Resort</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-water"></i>Özel plaj</span>
+                    <span><i class="bi bi-cup-hot"></i>Her şey dahil</span>
+                    <span><i class="bi bi-wifi"></i>Wi-Fi</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-avail mb-2">Müsait</span>
+                      <div class="price">₺6.450 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">9,2</span>
+                      <div class="price-from mt-1">1.284 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/otel-mavi-liman.jpg" alt="Kaş limanında tekneler ve tepedeki beyaz evler" loading="lazy">
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Kaş, Antalya</span>
+                    <span class="stars" role="img" aria-label="4 yıldızlı">★★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Mavi Liman Butik Otel</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-binoculars"></i>Liman manzarası</span>
+                    <span><i class="bi bi-egg-fried"></i>Kahvaltı</span>
+                    <span><i class="bi bi-wifi"></i>Wi-Fi</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-few mb-2">Son 2 oda</span>
+                      <div class="price">₺3.900 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">9,4</span>
+                      <div class="price-from mt-1">642 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/otel-zeytin-bahcesi.jpg" alt="Zeytin Bahçesi Otel'de bahçe içindeki havuz ve şemsiyeli şezlonglar" loading="lazy">
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Kemer, Antalya</span>
+                    <span class="stars" role="img" aria-label="4 yıldızlı">★★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Zeytin Bahçesi Otel</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-tree"></i>Bahçe</span>
+                    <span><i class="bi bi-heart-pulse"></i>Spa</span>
+                    <span><i class="bi bi-p-circle"></i>Otopark</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-avail mb-2">Müsait</span>
+                      <div class="price">₺3.250 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">8,8</span>
+                      <div class="price-from mt-1">917 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/otel-kumsal.jpg" alt="Alanya'da hasır şemsiyeli kumsal ve ahşap iskele" loading="lazy">
+                  <span class="media-tag">Denize 0 m</span>
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Alanya, Antalya</span>
+                    <span class="stars" role="img" aria-label="4 yıldızlı">★★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Kumsal Beach Hotel</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-umbrella"></i>Plaj</span>
+                    <span><i class="bi bi-cup-straw"></i>Plaj bar</span>
+                    <span><i class="bi bi-wifi"></i>Wi-Fi</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-avail mb-2">Müsait</span>
+                      <div class="price">₺2.850 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">8,6</span>
+                      <div class="price-from mt-1">1.530 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/otel-beyaz-kule.jpg" alt="Beyaz Kule Suites'in deniz kenarındaki modern binası ve havuzu" loading="lazy">
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Konyaaltı, Antalya</span>
+                    <span class="stars" role="img" aria-label="5 yıldızlı">★★★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Beyaz Kule Suites</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-building"></i>Süit odalar</span>
+                    <span><i class="bi bi-water"></i>Havuz</span>
+                    <span><i class="bi bi-car-front"></i>Vale</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-full mb-2">Dolu</span>
+                      <div class="price">₺5.200 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">9,0</span>
+                      <div class="price-from mt-1">388 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/otel-narenciye.jpg" alt="Narenciye Resort'ta palmiyeler arasında denize bakan havuz" loading="lazy">
+                  <span class="media-tag tag-coral">Çocuk dostu</span>
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Manavgat, Antalya</span>
+                    <span class="stars" role="img" aria-label="5 yıldızlı">★★★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Narenciye Resort &amp; Spa</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-heart-pulse"></i>Spa</span>
+                    <span><i class="bi bi-balloon"></i>Mini kulüp</span>
+                    <span><i class="bi bi-cup-hot"></i>Her şey dahil</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-few mb-2">Son 3 oda</span>
+                      <div class="price">₺5.750 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">9,1</span>
+                      <div class="price-from mt-1">2.046 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/otel-kaleici-konak.jpg" alt="Kaleiçi'nde falezlerin üzerinde eski liman manzarası" loading="lazy">
+                  <span class="media-tag">Tarihi konak</span>
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Kaleiçi, Muratpaşa</span>
+                    <span class="stars" role="img" aria-label="3 yıldızlı">★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Kaleiçi Konak</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-bank"></i>Tarihi doku</span>
+                    <span><i class="bi bi-egg-fried"></i>Kahvaltı</span>
+                    <span><i class="bi bi-wifi"></i>Wi-Fi</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-avail mb-2">Müsait</span>
+                      <div class="price">₺2.400 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">9,5</span>
+                      <div class="price-from mt-1">731 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/otel-camlik-bungalov.jpg" alt="Çamlık Bungalov'da kırmızı çatılı ev ve önündeki havuz" loading="lazy">
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Çıralı, Kemer</span>
+                    <span class="stars" role="img" aria-label="3 yıldızlı">★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Çamlık Bungalov</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-tree"></i>Doğa içinde</span>
+                    <span><i class="bi bi-water"></i>Havuz</span>
+                    <span><i class="bi bi-bicycle"></i>Bisiklet</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-avail mb-2">Müsait</span>
+                      <div class="price">₺1.950 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">8,7</span>
+                      <div class="price-from mt-1">455 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="col-md-6 col-xl-4">
+              <article class="hotel-card">
+                <div class="card-media">
+                  <img src="images/detay-bahce.jpg" alt="Portakal Çiçeği Otel'de palmiyeli bahçe ve lagün havuz" loading="lazy">
+                </div>
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="hotel-loc"><i class="bi bi-geo-alt-fill"></i> Manavgat, Antalya</span>
+                    <span class="stars" role="img" aria-label="4 yıldızlı">★★★★</span>
+                  </div>
+                  <h3><a class="stretched-link" href="hotel-detail.html">Portakal Çiçeği Aile Oteli</a></h3>
+                  <div class="amenities">
+                    <span><i class="bi bi-balloon"></i>Mini kulüp</span>
+                    <span><i class="bi bi-water"></i>Aquapark</span>
+                    <span><i class="bi bi-wifi"></i>Wi-Fi</span>
+                  </div>
+                  <div class="card-foot">
+                    <div>
+                      <span class="badge-full mb-2">Dolu</span>
+                      <div class="price">₺3.450 <small>/ gece</small></div>
+                    </div>
+                    <div class="text-end">
+                      <span class="score">8,5</span>
+                      <div class="price-from mt-1">1.102 yorum</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+            </div>
+
+            <!-- Sayfalama (Bootstrap pagination) -->
+            <nav class="mt-5" aria-label="Sonuç sayfaları">
+              <ul class="pagination justify-content-center">
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i><span class="visually-hidden">Önceki</span></span></li>
+                <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+                <li class="page-item"><a class="page-link" href="hotels.html">2</a></li>
+                <li class="page-item"><a class="page-link" href="hotels.html">3</a></li>
+                <li class="page-item"><a class="page-link" href="hotels.html"><i class="bi bi-chevron-right"></i><span class="visually-hidden">Sonraki</span></a></li>
+              </ul>
+            </nav>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER: tüm sayfalarda aynı ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4">
+          <a class="brand mb-3 text-decoration-none" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0e6a6e"/>
+            <circle cx="20" cy="17.5" r="7.5" fill="#df6236"/>
+            <rect x="0" y="24" width="40" height="16" fill="#0e6a6e"/>
+            <path d="M6 26.5c3.5 0 3.5-2.5 7-2.5s3.5 2.5 7 2.5 3.5-2.5 7-2.5 3.5 2.5 7 2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M10 32c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" stroke="#f8f3ea" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Konaklio<span class="brand-dot">.</span></span>
+          </a>
+          <p class="mb-4">Antalya kıyılarındaki butik otellerden büyük tatil köylerine kadar, kalacak yerini karşılaştır, müsaitliği gör, birkaç adımda ayırt.</p>
+          <div class="social d-flex gap-2">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Keşfet</h2>
+          <ul>
+            <li><a href="hotels.html">Tüm oteller</a></li>
+            <li><a href="hotel-detail.html">Lavanta Koyu Resort</a></li>
+            <li><a href="room-detail.html">Deluxe deniz manzaralı oda</a></li>
+            <li><a href="booking.html">Rezervasyon yap</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Konaklio</h2>
+          <ul>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+            <li><a href="dashboard.html">Kullanıcı paneli</a></li>
+            <li><a href="404.html">Yardım merkezi</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <h2>Fırsatları kaçırma</h2>
+          <p>Erken rezervasyon indirimleri ayda bir e-postanda.</p>
+          <!-- Form veri göndermez (statik site). Gönderim ASP.NET aşamasında eklenecek. -->
+          <form class="d-flex gap-2" action="#" method="get">
+            <label class="visually-hidden" for="bulten">E-posta adresin</label>
+            <input class="form-control" id="bulten" type="email" placeholder="ornek@mail.com" required>
+            <button class="btn btn-coral text-nowrap" type="submit">Abone ol</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">© 2026 Konaklio. Tüm oteller ve fiyatlar kurgusaldır.</p>
+        <p class="mb-0">Web Tasarım dersi projesi · Yasin Koçak</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS: yalnızca hamburger menü, carousel ve accordion için. Kendi JS kodumuz yok. -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
