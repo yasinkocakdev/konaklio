@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport: telefonda sayfanın ekran genişliğine göre ölçeklenmesi için şart -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lavanta Koyu Resort Deluxe Deniz Manzaralı Oda: fotoğraflar, oda özellikleri, kapasite, fiyat ve Nisan 2027 müsaitlik takvimi.">
+  <meta name="theme-color" content="#0e6a6e">
+  <title>Deluxe Deniz Manzaralı Oda · Lavanta Koyu Resort · Konaklio</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Önce Bootstrap ve ikonlar, en son kendi stilimiz (böylece onları ezebilir) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
+
+  <!-- ===== NAVBAR: tüm sayfalarda aynı. Telefonda hamburger menüye dönüşür (navbar-expand-lg) ===== -->
+  <header>
+    <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Ana menü">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0e6a6e"/>
+            <circle cx="20" cy="17.5" r="7.5" fill="#df6236"/>
+            <rect x="0" y="24" width="40" height="16" fill="#0e6a6e"/>
+            <path d="M6 26.5c3.5 0 3.5-2.5 7-2.5s3.5 2.5 7 2.5 3.5-2.5 7-2.5 3.5 2.5 7 2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M10 32c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" stroke="#f8f3ea" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Konaklio<span class="brand-dot">.</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="hotels.html">Oteller</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">Hakkımızda</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a class="nav-user" href="dashboard.html">
+              <span class="avatar">DA</span>
+              Panelim
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="icerik">
+
+    <div class="container pt-4">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+          <li class="breadcrumb-item"><a href="hotels.html">Oteller</a></li>
+          <li class="breadcrumb-item"><a href="hotel-detail.html">Lavanta Koyu Resort</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Deluxe Deniz Manzaralı</li>
+        </ol>
+      </nav>
+
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+        <div>
+          <a class="small fw-bold text-decoration-none" href="hotel-detail.html"><i class="bi bi-arrow-left me-1"></i> Lavanta Koyu Resort, Side</a>
+          <h1 class="detail-title mt-2">Deluxe Deniz Manzaralı Oda</h1>
+          <div class="detail-meta">
+            <span><i class="bi bi-people-fill text-sea"></i> 2 yetişkin + 1 çocuk</span>
+            <span><i class="bi bi-arrows-angle-expand text-sea"></i> 34 m²</span>
+            <span><i class="bi bi-binoculars-fill text-sea"></i> Deniz manzarası</span>
+          </div>
+        </div>
+        <span class="badge-few fs-6">Bu tarihlerde son 2 oda</span>
+      </div>
+
+      <!-- ===== FOTOĞRAF IZGARASI: CSS Grid (1 büyük + 4 küçük). Telefonda 3 fotoğrafa iner ===== -->
+      <div class="gallery-grid">
+        <img class="g-main" src="images/oda-deluxe.jpg" alt="Deluxe odada king size yatak ve duvarda çiçek tablosu">
+        <img src="images/deniz-teras.jpg" alt="Odanın balkonundan görünen turkuaz deniz">
+        <img class="g-hide-sm" src="images/oda-banyo.jpg" alt="Yağmur duşlu ve küvetli banyo">
+        <img class="g-hide-sm" src="images/oda-klasik.jpg" alt="Odanın oturma köşesi ve çalışma masası">
+        <img src="images/sahil.jpg" alt="Otelin önündeki kumsal">
+      </div>
+    </div>
+
+    <div class="container mt-5">
+      <div class="row g-4 g-xl-5">
+
+        <!-- ===== SOL: oda bilgileri ===== -->
+        <div class="col-lg-8">
+
+          <section class="panel mb-4">
+            <h2 class="panel-title">Oda hakkında</h2>
+            <p>Otelin deniz tarafındaki ana binanın 2. ve 3. katlarında yer alan Deluxe odalar, Akdeniz'e bakan geniş bir balkona açılır. Açık tonlarda ahşap mobilyalar, king size yatak ve ayrı oturma köşesi bulunur.</p>
+            <p class="mb-0">Ek yatak olarak bir çocuk için katlanır kanepe kullanılabilir. Odaların tamamı sigara içilmeyen odalardır.</p>
+          </section>
+
+          <!-- Özellikler: iki sütunlu liste -->
+          <section class="panel mb-4">
+            <h2 class="panel-title">Özellikler ve kapasite</h2>
+            <div class="row g-4">
+              <div class="col-md-6">
+                <ul class="spec-list">
+                  <li><i class="bi bi-people"></i> Kapasite <span class="ms-auto">2 yetişkin + 1 çocuk</span></li>
+                  <li><i class="bi bi-arrows-angle-expand"></i> Büyüklük <span class="ms-auto">34 m²</span></li>
+                  <li><i class="bi bi-moon-stars"></i> Yatak <span class="ms-auto">1 king size</span></li>
+                  <li><i class="bi bi-binoculars"></i> Manzara <span class="ms-auto">Deniz</span></li>
+                  <li><i class="bi bi-building"></i> Kat <span class="ms-auto">2–3</span></li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <ul class="spec-list">
+                  <li><i class="bi bi-snow"></i> Klima</li>
+                  <li><i class="bi bi-cup-straw"></i> Ücretsiz minibar (günlük)</li>
+                  <li><i class="bi bi-safe"></i> Elektronik kasa</li>
+                  <li><i class="bi bi-tv"></i> 50" akıllı TV</li>
+                  <li><i class="bi bi-droplet-half"></i> Yağmur duşu ve küvet</li>
+                </ul>
+              </div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+              <span class="chip"><i class="bi bi-cup-hot"></i> Her şey dahil</span>
+              <span class="chip"><i class="bi bi-wifi"></i> Ücretsiz Wi-Fi</span>
+              <span class="chip"><i class="bi bi-slash-circle"></i> Sigara içilmez</span>
+              <span class="chip"><i class="bi bi-x-circle"></i> Ücretsiz iptal</span>
+            </div>
+          </section>
+
+          <!-- ===== MÜSAİTLİK TAKVİMİ: HTML tablosu (JS yok) =====
+               Renkler style.css'te: .free (müsait), .few (az oda), .full (dolu), .selected (seçili tarihler) -->
+          <section class="panel mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+              <h2 class="panel-title mb-0">Müsaitlik takvimi</h2>
+              <div class="d-flex align-items-center gap-2">
+                <span class="btn btn-sm btn-outline-sea disabled" aria-disabled="true"><i class="bi bi-chevron-left"></i><span class="visually-hidden">Önceki ay</span></span>
+                <strong class="px-2">Nisan 2027</strong>
+                <a class="btn btn-sm btn-outline-sea" href="room-detail.html"><i class="bi bi-chevron-right"></i><span class="visually-hidden">Sonraki ay</span></a>
+              </div>
+            </div>
+            <table class="cal-table">
+              <caption class="visually-hidden">Nisan 2027 için gün gün oda müsaitliği</caption>
+              <thead>
+                <tr>
+                  <th scope="col"><abbr title="Pazartesi">Pzt</abbr></th>
+                  <th scope="col"><abbr title="Salı">Sal</abbr></th>
+                  <th scope="col"><abbr title="Çarşamba">Çar</abbr></th>
+                  <th scope="col"><abbr title="Perşembe">Per</abbr></th>
+                  <th scope="col"><abbr title="Cuma">Cum</abbr></th>
+                  <th scope="col"><abbr title="Cumartesi">Cmt</abbr></th>
+                  <th scope="col"><abbr title="Pazar">Paz</abbr></th>
+                </tr>
+              </thead>
+              <tbody>
+                  <tr>
+                    <td class="empty"></td>
+                    <td class="empty"></td>
+                    <td class="empty"></td>
+                    <td class="free">1<small>müsait</small></td>
+                    <td class="free">2<small>müsait</small></td>
+                    <td class="free">3<small>müsait</small></td>
+                    <td class="free">4<small>müsait</small></td>
+                  </tr>
+                  <tr>
+                    <td class="free">5<small>müsait</small></td>
+                    <td class="free">6<small>müsait</small></td>
+                    <td class="free">7<small>müsait</small></td>
+                    <td class="free">8<small>müsait</small></td>
+                    <td class="free">9<small>müsait</small></td>
+                    <td class="few">10<small>son 2</small></td>
+                    <td class="few">11<small>son 2</small></td>
+                  </tr>
+                  <tr>
+                    <td class="free">12<small>müsait</small></td>
+                    <td class="free">13<small>müsait</small></td>
+                    <td class="free selected">14<small>seçili</small></td>
+                    <td class="free selected">15<small>seçili</small></td>
+                    <td class="few selected">16<small>seçili</small></td>
+                    <td class="few selected">17<small>seçili</small></td>
+                    <td class="free">18<small>müsait</small></td>
+                  </tr>
+                  <tr>
+                    <td class="free">19<small>müsait</small></td>
+                    <td class="free">20<small>müsait</small></td>
+                    <td class="free">21<small>müsait</small></td>
+                    <td class="free">22<small>müsait</small></td>
+                    <td class="free">23<small>müsait</small></td>
+                    <td class="full">24<small>dolu</small></td>
+                    <td class="full">25<small>dolu</small></td>
+                  </tr>
+                  <tr>
+                    <td class="few">26<small>son 2</small></td>
+                    <td class="free">27<small>müsait</small></td>
+                    <td class="free">28<small>müsait</small></td>
+                    <td class="free">29<small>müsait</small></td>
+                    <td class="free">30<small>müsait</small></td>
+                    <td class="empty"></td>
+                    <td class="empty"></td>
+                  </tr>
+              </tbody>
+            </table>
+            <div class="cal-legend mt-3">
+              <span><i class="lg-free"></i>Müsait</span>
+              <span><i class="lg-few"></i>Son odalar</span>
+              <span><i class="lg-full"></i>Dolu</span>
+              <span><i class="lg-sel"></i>Seçtiğin geceler (14–17 Nisan)</span>
+            </div>
+          </section>
+
+          <!-- Bu oteldeki diğer odalar -->
+          <section>
+            <h2 class="panel-title">Bu oteldeki diğer odalar</h2>
+            <div class="row g-3">
+              <div class="col-md-4">
+                <article class="hotel-card">
+                  <div class="card-media"><img src="images/oda-standart.jpg" alt="Standart oda" loading="lazy"></div>
+                  <div class="card-body">
+                    <h3 class="h5"><a class="stretched-link" href="room-detail.html">Standart Oda</a></h3>
+                    <div class="d-flex justify-content-between align-items-center"><span class="price fs-5">₺6.450</span><span class="badge-avail">Müsait</span></div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-4">
+                <article class="hotel-card">
+                  <div class="card-media"><img src="images/oda-teras.jpg" alt="Teraslı bahçe odası" loading="lazy"></div>
+                  <div class="card-body">
+                    <h3 class="h5"><a class="stretched-link" href="room-detail.html">Teraslı Bahçe Odası</a></h3>
+                    <div class="d-flex justify-content-between align-items-center"><span class="price fs-5">₺7.400</span><span class="badge-avail">Müsait</span></div>
+                  </div>
+                </article>
+              </div>
+              <div class="col-md-4">
+                <article class="hotel-card">
+                  <div class="card-media"><img src="images/oda-suit.jpg" alt="Kral süiti" loading="lazy"></div>
+                  <div class="card-body">
+                    <h3 class="h5"><a class="stretched-link" href="room-detail.html">Kral Süiti</a></h3>
+                    <div class="d-flex justify-content-between align-items-center"><span class="price fs-5">₺14.500</span><span class="badge-few">Son 1 oda</span></div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ===== SAĞ: fiyat kartı ===== -->
+        <aside class="col-lg-4">
+          <div class="booking-aside">
+            <div class="price-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="price">₺8.200 <small>/ gece</small></div>
+                  <div class="price-from">2 kişi, vergiler dahil</div>
+                </div>
+                <span class="score">9,4</span>
+              </div>
+
+              <div class="row g-2 mt-3 text-center">
+                <div class="col-6">
+                  <div class="p-2 rounded-3 bg-sea-soft">
+                    <div class="price-from">Giriş</div>
+                    <strong>14 Nis 2027</strong>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-2 rounded-3 bg-sea-soft">
+                    <div class="price-from">Çıkış</div>
+                    <strong>18 Nis 2027</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-3">
+                <div class="summary-line"><span>₺8.200 × 4 gece</span><span>₺32.800</span></div>
+                <div class="summary-line"><span>Konaklama vergisi (%2)</span><span>₺656</span></div>
+                <div class="summary-line"><span>Erken rezervasyon (%5)</span><span class="text-success">−₺1.640</span></div>
+                <div class="summary-total"><strong>Toplam</strong><span class="price">₺31.816</span></div>
+              </div>
+
+              <a class="btn btn-coral btn-lg w-100 mt-3" href="booking.html">Rezervasyon yap</a>
+              <p class="small text-muted-k text-center mt-2 mb-0">Şimdi ödeme alınmaz.</p>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===== FOOTER: tüm sayfalarda aynı ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4">
+          <a class="brand mb-3 text-decoration-none" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0e6a6e"/>
+            <circle cx="20" cy="17.5" r="7.5" fill="#df6236"/>
+            <rect x="0" y="24" width="40" height="16" fill="#0e6a6e"/>
+            <path d="M6 26.5c3.5 0 3.5-2.5 7-2.5s3.5 2.5 7 2.5 3.5-2.5 7-2.5 3.5 2.5 7 2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M10 32c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" stroke="#f8f3ea" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Konaklio<span class="brand-dot">.</span></span>
+          </a>
+          <p class="mb-4">Antalya kıyılarındaki butik otellerden büyük tatil köylerine kadar, kalacak yerini karşılaştır, müsaitliği gör, birkaç adımda ayırt.</p>
+          <div class="social d-flex gap-2">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Keşfet</h2>
+          <ul>
+            <li><a href="hotels.html">Tüm oteller</a></li>
+            <li><a href="hotel-detail.html">Lavanta Koyu Resort</a></li>
+            <li><a href="room-detail.html">Deluxe deniz manzaralı oda</a></li>
+            <li><a href="booking.html">Rezervasyon yap</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Konaklio</h2>
+          <ul>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+            <li><a href="dashboard.html">Kullanıcı paneli</a></li>
+            <li><a href="404.html">Yardım merkezi</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <h2>Fırsatları kaçırma</h2>
+          <p>Erken rezervasyon indirimleri ayda bir e-postanda.</p>
+          <!-- Form veri göndermez (statik site). Gönderim ASP.NET aşamasında eklenecek. -->
+          <form class="d-flex gap-2" action="#" method="get">
+            <label class="visually-hidden" for="bulten">E-posta adresin</label>
+            <input class="form-control" id="bulten" type="email" placeholder="ornek@mail.com" required>
+            <button class="btn btn-coral text-nowrap" type="submit">Abone ol</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">© 2026 Konaklio. Tüm oteller ve fiyatlar kurgusaldır.</p>
+        <p class="mb-0">Web Tasarım dersi projesi · Yasin Koçak</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS: yalnızca hamburger menü, carousel ve accordion için. Kendi JS kodumuz yok. -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
