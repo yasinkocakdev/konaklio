@@ -4,6 +4,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "konaklio",
   "compatibility_date": "2026-12-01",
+  // Site, workers.dev alt alan adında yayınlansın
+  "workers_dev": true,
   "assets": {
     // Yayınlanacak klasör: sitenin tüm HTML, CSS, JS, font ve resimleri
     "directory": "./web",

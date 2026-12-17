@@ -2,14 +2,14 @@
 
 ## Şu an
 **⚡ TESLİM MODU — teslim bugün 15:00.** Site, README, sunum notları ve GitHub tamam.
-Kalan: Cloudflare bağlantısı (Yasin) → canlı linki README'ye yaz → sunumu hazırla → prova.
+Canlı site: https://konaklio.yasinkocakdev.workers.dev · Kalan: sunumu hazırla → prova.
 
 | Saat | İş |
 |---|---|
 | 11:15–11:45 | Kurulum: klasörler, Bootstrap + Icons yerel, style.css, navbar, footer, resimler ✅ |
 | 11:45–13:00 | 8 sayfa ✅ (erken bitti) |
 | 13:00–13:20 | Telefon / tablet / masaüstü kontrolü, HTML doğrulama, ekran görüntüleri ✅ |
-| 13:20–13:30 | README, sunum notları, GitHub'a push ✅ · Cloudflare yayını (Yasin) ⬜ |
+| 13:20–13:30 | README, sunum notları, GitHub'a push ✅ · Cloudflare yayını ✅ |
 | 13:30–14:30 | Tanıtım sunumu (`docs/sunum-notlari.md` hazır) ⬜ |
 | 14:30–15:00 | Prova ⬜ |
 
@@ -27,7 +27,7 @@ Kalan: Cloudflare bağlantısı (Yasin) → canlı linki README'ye yaz → sunum
 - ✅ Responsive kontrol (390 / 768 / 1440 px, yatay taşma yok) + HTML doğrulama (0 hata) + ekran görüntüleri
 - ✅ README + docs/sunum-notlari.md + wrangler.jsonc + .vscode
 - ✅ GitHub repo + push → https://github.com/yasinkocakdev/konaklio
-- ⬜ Cloudflare yayını (Yasin yapar) → canlı link README'deki "Canlı site" bölümüne
+- ✅ Cloudflare yayını → https://konaklio.yasinkocakdev.workers.dev (README'de)
 - ⬜ Sunum
 
 ## Cloudflare'i bağlama (Yasin, 5 dk)

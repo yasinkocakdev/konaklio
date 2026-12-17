@@ -15,7 +15,7 @@ kullanıcı panelinde rezervasyon geçmişini takip eder.
 ## Canlı site
 
 - **GitHub:** https://github.com/yasinkocakdev/konaklio
-- **Cloudflare Workers:** _Cloudflare bağlantısı yapıldıktan sonra adres buraya eklenecek._
+- **Cloudflare Workers:** https://konaklio.yasinkocakdev.workers.dev
 
 ## Sayfalar
 
