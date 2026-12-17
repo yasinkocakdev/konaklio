@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport: telefonda sayfanın ekran genişliğine göre ölçeklenmesi için şart -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Konaklio rezervasyon formu: tarih, yetişkin ve çocuk sayısı, oda seçimi, misafir bilgileri ve fiyat özeti.">
+  <meta name="theme-color" content="#0e6a6e">
+  <title>Rezervasyon · Lavanta Koyu Resort · Konaklio</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Önce Bootstrap ve ikonlar, en son kendi stilimiz (böylece onları ezebilir) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
+
+  <!-- ===== NAVBAR: tüm sayfalarda aynı. Telefonda hamburger menüye dönüşür (navbar-expand-lg) ===== -->
+  <header>
+    <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Ana menü">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0e6a6e"/>
+            <circle cx="20" cy="17.5" r="7.5" fill="#df6236"/>
+            <rect x="0" y="24" width="40" height="16" fill="#0e6a6e"/>
+            <path d="M6 26.5c3.5 0 3.5-2.5 7-2.5s3.5 2.5 7 2.5 3.5-2.5 7-2.5 3.5 2.5 7 2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M10 32c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" stroke="#f8f3ea" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Konaklio<span class="brand-dot">.</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="hotels.html">Oteller</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">Hakkımızda</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a class="nav-user" href="dashboard.html">
+              <span class="avatar">DA</span>
+              Panelim
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="icerik">
+
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+            <li class="breadcrumb-item"><a href="hotel-detail.html">Lavanta Koyu Resort</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Rezervasyon</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4">
+          <div>
+            <h1>Rezervasyonu <em class="accent">tamamla</em></h1>
+            <p>Bilgileri doldur, odanı 15 dakika boyunca senin için ayıralım.</p>
+          </div>
+          <!-- Adım göstergesi (yalnızca görsel) -->
+          <ol class="stepper" aria-label="Rezervasyon adımları">
+            <li class="done"><span class="step-dot"><i class="bi bi-check-lg"></i></span><span class="step-text">Otel ve oda</span></li>
+            <li class="step-line" aria-hidden="true"></li>
+            <li class="current" aria-current="step"><span class="step-dot">2</span><span class="step-text">Bilgiler</span></li>
+            <li class="step-line" aria-hidden="true"></li>
+            <li><span class="step-dot">3</span><span class="step-text">Onay</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <!-- Form tek parça: sol tarafta alanlar, sağda özet. Gönderim ASP.NET aşamasında eklenecek. -->
+        <form action="dashboard.html" method="get">
+          <div class="row g-4 g-xl-5">
+
+            <div class="col-lg-8">
+
+              <!-- ===== 1. Tarih ve kişi sayısı ===== -->
+              <fieldset class="panel mb-4">
+                <legend class="form-section-title"><span class="n">1</span> Tarih ve kişi sayısı</legend>
+                <div class="row g-3">
+                  <div class="col-sm-6">
+                    <label class="form-label" for="bGiris">Giriş tarihi</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+                      <input class="form-control" type="date" id="bGiris" name="giris" value="2027-04-14" min="2026-12-17" required>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="bCikis">Çıkış tarihi</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-calendar-check"></i></span>
+                      <input class="form-control" type="date" id="bCikis" name="cikis" value="2027-04-18" min="2026-12-18" required>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mt-3">
+                  <div class="guest-row">
+                    <div>
+                      <label class="fw-bold" for="bYetiskin">Yetişkin</label>
+                      <div class="small text-muted-k">13 yaş ve üzeri</div>
+                    </div>
+                    <input class="form-control" type="number" id="bYetiskin" name="yetiskin" value="2" min="1" max="6" required>
+                  </div>
+                  <div class="guest-row">
+                    <div>
+                      <label class="fw-bold" for="bCocuk">Çocuk</label>
+                      <div class="small text-muted-k">0–12 yaş</div>
+                    </div>
+                    <input class="form-control" type="number" id="bCocuk" name="cocuk" value="0" min="0" max="4">
+                  </div>
+                  <div class="guest-row">
+                    <div>
+                      <label class="fw-bold" for="bOdaSayisi">Oda sayısı</label>
+                      <div class="small text-muted-k">En fazla 3 oda</div>
+                    </div>
+                    <input class="form-control" type="number" id="bOdaSayisi" name="odaSayisi" value="1" min="1" max="3">
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- ===== 2. Oda seçimi: radio butonlar kart görünümünde ===== -->
+              <fieldset class="panel mb-4">
+                <legend class="form-section-title"><span class="n">2</span> Oda seçimi</legend>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="room-option">
+                      <input class="form-check-input" type="radio" name="oda" id="oda1" value="standart">
+                      <label for="oda1">
+                        <img class="room-thumb" src="images/oda-standart.jpg" alt="Standart oda">
+                        <span>
+                          <span class="d-block fw-bold">Standart Oda</span>
+                          <span class="d-block small text-muted-k">26 m² · 2 kişi</span>
+                          <span class="d-block fw-bold mt-1">₺6.450 <span class="small text-muted-k fw-normal">/ gece</span></span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="room-option">
+                      <input class="form-check-input" type="radio" name="oda" id="oda2" value="deluxe" checked>
+                      <label for="oda2">
+                        <img class="room-thumb" src="images/oda-deluxe.jpg" alt="Deluxe deniz manzaralı oda">
+                        <span>
+                          <span class="d-block fw-bold">Deluxe Deniz Manzaralı</span>
+                          <span class="d-block small text-muted-k">34 m² · 2+1 kişi · <span class="text-coral fw-bold">Son 2 oda</span></span>
+                          <span class="d-block fw-bold mt-1">₺8.200 <span class="small text-muted-k fw-normal">/ gece</span></span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="room-option">
+                      <input class="form-check-input" type="radio" name="oda" id="oda3" value="teras">
+                      <label for="oda3">
+                        <img class="room-thumb" src="images/oda-teras.jpg" alt="Teraslı bahçe odası">
+                        <span>
+                          <span class="d-block fw-bold">Teraslı Bahçe Odası</span>
+                          <span class="d-block small text-muted-k">32 m² · 2 kişi</span>
+                          <span class="d-block fw-bold mt-1">₺7.400 <span class="small text-muted-k fw-normal">/ gece</span></span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <!-- disabled: seçilen tarihlerde dolu olan oda seçilemez -->
+                    <div class="room-option">
+                      <input class="form-check-input" type="radio" name="oda" id="oda4" value="aile" disabled>
+                      <label for="oda4">
+                        <img class="room-thumb" src="images/oda-aile.jpg" alt="Aile odası">
+                        <span>
+                          <span class="d-block fw-bold">Aile Odası</span>
+                          <span class="d-block small text-muted-k">45 m² · 4 kişi</span>
+                          <span class="badge-full mt-1">Bu tarihlerde dolu</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row g-3 mt-1">
+                  <div class="col-md-6">
+                    <label class="form-label" for="bPansiyon">Pansiyon tipi</label>
+                    <select class="form-select" id="bPansiyon" name="pansiyon">
+                      <option value="hersey" selected>Her şey dahil</option>
+                      <option value="ultra">Ultra her şey dahil (+₺900 / gece)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="bYatak">Yatak tercihi</label>
+                    <select class="form-select" id="bYatak" name="yatak">
+                      <option value="king" selected>Tek büyük yatak (king size)</option>
+                      <option value="twin">İki ayrı yatak</option>
+                    </select>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- ===== 3. Misafir bilgileri ===== -->
+              <fieldset class="panel mb-4">
+                <legend class="form-section-title"><span class="n">3</span> Misafir bilgileri</legend>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="bAd">Ad</label>
+                    <input class="form-control" type="text" id="bAd" name="ad" value="Deniz" autocomplete="given-name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="bSoyad">Soyad</label>
+                    <input class="form-control" type="text" id="bSoyad" name="soyad" value="Aydın" autocomplete="family-name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="bMail">E-posta</label>
+                    <input class="form-control" type="email" id="bMail" name="eposta" placeholder="ornek@mail.com" autocomplete="email" required>
+                    <div class="form-text">Rezervasyon onayı bu adrese gönderilir.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="bTel">Telefon</label>
+                    <input class="form-control" type="tel" id="bTel" name="telefon" placeholder="05xx xxx xx xx" autocomplete="tel" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="bSaat">Tahmini varış saati</label>
+                    <select class="form-select" id="bSaat" name="varis">
+                      <option value="">Bilmiyorum</option>
+                      <option>12:00 – 14:00</option>
+                      <option selected>14:00 – 16:00</option>
+                      <option>16:00 – 18:00</option>
+                      <option>18:00 sonrası</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="bUlke">Uyruk</label>
+                    <select class="form-select" id="bUlke" name="uyruk">
+                      <option selected>Türkiye</option>
+                      <option>Almanya</option>
+                      <option>Birleşik Krallık</option>
+                      <option>Diğer</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="bNot">Özel istekler <span class="text-muted-k fw-normal">(isteğe bağlı)</span></label>
+                    <textarea class="form-control" id="bNot" name="not" rows="3" placeholder="Örn. yüksek kat, bebek yatağı, balayı süsleme..."></textarea>
+                  </div>
+                </div>
+              </fieldset>
+
+              <!-- ===== 4. Ödeme yöntemi ===== -->
+              <fieldset class="panel">
+                <legend class="form-section-title"><span class="n">4</span> Ödeme</legend>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="radio" name="odeme" id="odemeOtel" value="otel" checked>
+                  <label class="form-check-label fw-bold" for="odemeOtel">Otelde öde</label>
+                  <div class="small text-muted-k">Kart bilgisi şimdi alınmaz, ödemeyi girişte yaparsınız.</div>
+                </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="radio" name="odeme" id="odemeKart" value="kart">
+                  <label class="form-check-label fw-bold" for="odemeKart">Şimdi kartla öde <span class="badge-upcoming ms-1">Ek %3 indirim</span></label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="bSozlesme" name="sozlesme" required>
+                  <label class="form-check-label" for="bSozlesme">İptal koşullarını ve <a href="about.html">kullanım şartlarını</a> okudum, kabul ediyorum.</label>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- ===== SAĞ: FİYAT ÖZETİ KARTI (sticky) ===== -->
+            <aside class="col-lg-4">
+              <div class="booking-aside">
+                <div class="summary-card">
+                  <div class="summary-media">
+                    <img src="images/otel-lavanta-koyu.jpg" alt="Lavanta Koyu Resort havuzu">
+                    <span class="media-tag">★★★★★ · 9,2</span>
+                  </div>
+                  <div class="summary-body">
+                    <h2 class="h4 mb-1">Lavanta Koyu Resort</h2>
+                    <p class="small text-muted-k mb-3"><i class="bi bi-geo-alt-fill text-coral"></i> Side, Manavgat</p>
+
+                    <div class="summary-line"><span>Oda</span><span>Deluxe Deniz Manzaralı</span></div>
+                    <div class="summary-line"><span>Tarih</span><span>14 – 18 Nis 2027</span></div>
+                    <div class="summary-line"><span>Süre</span><span>4 gece</span></div>
+                    <div class="summary-line"><span>Misafir</span><span>2 yetişkin</span></div>
+                    <hr>
+                    <div class="summary-line"><span>₺8.200 × 4 gece</span><span>₺32.800</span></div>
+                    <div class="summary-line"><span>Konaklama vergisi (%2)</span><span>₺656</span></div>
+                    <div class="summary-line"><span>Erken rezervasyon (%5)</span><span class="text-success">−₺1.640</span></div>
+                    <div class="summary-total">
+                      <strong>Toplam</strong>
+                      <span class="price">₺31.816</span>
+                    </div>
+
+                    <button class="btn btn-coral btn-lg w-100 mt-4" type="submit"><i class="bi bi-lock-fill me-1"></i> Rezervasyonu onayla</button>
+                    <ul class="trust-list mt-3">
+                      <li><i class="bi bi-shield-check"></i> 256-bit SSL ile güvenli bağlantı</li>
+                      <li><i class="bi bi-arrow-counterclockwise"></i> 7 Nisan'a kadar ücretsiz iptal</li>
+                      <li><i class="bi bi-envelope-check"></i> Onay e-postası anında gönderilir</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER: tüm sayfalarda aynı ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4">
+          <a class="brand mb-3 text-decoration-none" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0e6a6e"/>
+            <circle cx="20" cy="17.5" r="7.5" fill="#df6236"/>
+            <rect x="0" y="24" width="40" height="16" fill="#0e6a6e"/>
+            <path d="M6 26.5c3.5 0 3.5-2.5 7-2.5s3.5 2.5 7 2.5 3.5-2.5 7-2.5 3.5 2.5 7 2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M10 32c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" stroke="#f8f3ea" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Konaklio<span class="brand-dot">.</span></span>
+          </a>
+          <p class="mb-4">Antalya kıyılarındaki butik otellerden büyük tatil köylerine kadar, kalacak yerini karşılaştır, müsaitliği gör, birkaç adımda ayırt.</p>
+          <div class="social d-flex gap-2">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Keşfet</h2>
+          <ul>
+            <li><a href="hotels.html">Tüm oteller</a></li>
+            <li><a href="hotel-detail.html">Lavanta Koyu Resort</a></li>
+            <li><a href="room-detail.html">Deluxe deniz manzaralı oda</a></li>
+            <li><a href="booking.html">Rezervasyon yap</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Konaklio</h2>
+          <ul>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+            <li><a href="dashboard.html">Kullanıcı paneli</a></li>
+            <li><a href="404.html">Yardım merkezi</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <h2>Fırsatları kaçırma</h2>
+          <p>Erken rezervasyon indirimleri ayda bir e-postanda.</p>
+          <!-- Form veri göndermez (statik site). Gönderim ASP.NET aşamasında eklenecek. -->
+          <form class="d-flex gap-2" action="#" method="get">
+            <label class="visually-hidden" for="bulten">E-posta adresin</label>
+            <input class="form-control" id="bulten" type="email" placeholder="ornek@mail.com" required>
+            <button class="btn btn-coral text-nowrap" type="submit">Abone ol</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">© 2026 Konaklio. Tüm oteller ve fiyatlar kurgusaldır.</p>
+        <p class="mb-0">Web Tasarım dersi projesi · Yasin Koçak</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS: yalnızca hamburger menü, carousel ve accordion için. Kendi JS kodumuz yok. -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
