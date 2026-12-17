@@ -37,6 +37,19 @@
           <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
             <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
             <li class="nav-item"><a class="nav-link active" aria-current="page" href="hotels.html">Oteller</a></li>
+            <!-- Açılır menü (dropdown): Bootstrap JS ile açılır -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="hotels.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Bölgeler</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Side</a></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Kaş</a></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Kemer</a></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Alanya</a></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Manavgat</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-map"></i> Tüm Antalya</a></li>
+              </ul>
+            </li>
             <li class="nav-item"><a class="nav-link" href="about.html">Hakkımızda</a></li>
             <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
           </ul>
@@ -82,6 +95,12 @@
     <section class="section-sm">
       <div class="container">
         <!-- Form tek parça: sol tarafta alanlar, sağda özet. Gönderim ASP.NET aşamasında eklenecek. -->
+        <!-- Bootstrap uyarı kutusu (alert) -->
+        <div class="alert alert-k d-flex align-items-center gap-3 mb-4" role="alert">
+          <i class="bi bi-hourglass-split fs-4"></i>
+          <div><strong>Odanız 15 dakika boyunca ayrıldı.</strong> Bu tarihlerde Deluxe odadan yalnızca 2 tane kaldı.</div>
+        </div>
+
         <form action="dashboard.html" method="get">
           <div class="row g-4 g-xl-5">
 

@@ -397,6 +397,18 @@ a { text-underline-offset: .2em; transition: color .2s ease; }
 }
 .site-nav .navbar-toggler:focus { box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); }
 
+/* Açılır menü (dropdown) */
+.site-nav .dropdown-menu {
+  --bs-dropdown-border-color: var(--k-line);
+  --bs-dropdown-border-radius: 1rem;
+  --bs-dropdown-link-active-bg: var(--k-sea);
+  --bs-dropdown-link-hover-bg: var(--k-sea-50);
+  padding: .5rem;
+  box-shadow: var(--k-shadow);
+}
+.site-nav .dropdown-item { border-radius: .6rem; font-weight: 600; padding: .5rem .8rem; }
+.site-nav .dropdown-item .bi { color: var(--k-coral); margin-right: .35rem; }
+
 .nav-user {
   display: inline-flex;
   align-items: center;
@@ -796,6 +808,7 @@ a { text-underline-offset: .2em; transition: color .2s ease; }
 .filter-group .form-check { margin-bottom: .35rem; }
 .filter-group .form-check-label { display: flex; justify-content: space-between; width: 100%; font-weight: 600; font-size: .94rem; }
 .filter-group .form-check-label span { color: var(--k-muted); font-weight: 500; font-size: .85rem; }
+.filter-group .form-check-label .stars { color: var(--k-gold); font-size: .95rem; }
 .form-check-input:checked { background-color: var(--k-sea); border-color: var(--k-sea); }
 .form-range::-webkit-slider-thumb { background: var(--k-coral); }
 .form-range::-moz-range-thumb { background: var(--k-coral); }
@@ -1118,6 +1131,14 @@ a { text-underline-offset: .2em; transition: color .2s ease; }
 .nav-pills-k .nav-link { border-radius: 999px; padding: .4rem 1rem; font-weight: 700; font-size: .9rem; color: var(--k-ink-2); background: #fff; border: 1px solid var(--k-line); }
 .nav-pills-k .nav-link.active { background: var(--k-ink); border-color: var(--k-ink); color: #fff; }
 
+
+/* Uyarı kutusu (Bootstrap alert, kendi renklerimizle) */
+.alert-k { border: 1px solid var(--k-sea-100); border-radius: var(--k-radius-sm); background: var(--k-sea-50); color: var(--k-sea-700); }
+.alert-k .bi { color: var(--k-sea); }
+
+/* Modal pencere */
+.modal-content { background: #fff; border: 0; border-radius: var(--k-radius); box-shadow: var(--k-shadow-lg); }
+.modal-header, .modal-footer { border-color: var(--k-line); }
 
 /* --------------------------------------------------------------------------
    16. Formlar

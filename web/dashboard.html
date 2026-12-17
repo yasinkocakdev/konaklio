@@ -37,6 +37,19 @@
           <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
             <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
             <li class="nav-item"><a class="nav-link" href="hotels.html">Oteller</a></li>
+            <!-- Açılır menü (dropdown): Bootstrap JS ile açılır -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="hotels.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Bölgeler</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Side</a></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Kaş</a></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Kemer</a></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Alanya</a></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-geo-alt"></i> Manavgat</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="hotels.html"><i class="bi bi-map"></i> Tüm Antalya</a></li>
+              </ul>
+            </li>
             <li class="nav-item"><a class="nav-link" href="about.html">Hakkımızda</a></li>
             <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
           </ul>
@@ -128,7 +141,7 @@
                     <div class="d-flex flex-wrap gap-2">
                       <a class="btn btn-light btn-sm fw-bold" href="hotel-detail.html"><i class="bi bi-eye me-1"></i> Detay</a>
                       <a class="btn btn-ghost-light btn-sm" href="booking.html"><i class="bi bi-pencil me-1"></i> Değiştir</a>
-                      <a class="btn btn-ghost-light btn-sm" href="contact.html"><i class="bi bi-x-circle me-1"></i> İptal et</a>
+                      <button class="btn btn-ghost-light btn-sm" type="button" data-bs-toggle="modal" data-bs-target="#iptalModal"><i class="bi bi-x-circle me-1"></i> İptal et</button>
                     </div>
                   </div>
                 </div>
@@ -313,6 +326,26 @@
         </div>
       </div>
     </section>
+
+    <!-- ===== MODAL: "İptal et" butonuna basınca açılan onay penceresi (Bootstrap modal) ===== -->
+    <div class="modal fade" id="iptalModal" tabindex="-1" aria-labelledby="iptalModalBaslik" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="iptalModalBaslik">Rezervasyonu iptal et</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+          </div>
+          <div class="modal-body">
+            <p><strong>KNK-27041</strong> numaralı Lavanta Koyu Resort rezervasyonunu (14–18 Nisan 2027) iptal etmek üzeresiniz.</p>
+            <div class="alert alert-k mb-0"><i class="bi bi-check2-circle me-1"></i> 7 Nisan 2027'ye kadar iptal <strong>ücretsizdir</strong>. ₺31.816 kartınıza iade edilir.</div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-sea" data-bs-dismiss="modal">Vazgeç</button>
+            <button type="button" class="btn btn-coral" data-bs-dismiss="modal">Evet, iptal et</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
   </main>
 
