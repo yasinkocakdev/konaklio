@@ -1,0 +1,5 @@
+{
+  // VS Code bu projeyi açınca Live Server eklentisini önerir.
+  // Kurduktan sonra web/index.html'e sağ tıklayıp "Open with Live Server" deyin.
+  "recommendations": ["ritwickdey.LiveServer"]
+}

@@ -1,0 +1,5 @@
+{
+  // Live Server siteyi web/ klasöründen sunsun
+  "liveServer.settings.root": "/web",
+  "files.encoding": "utf8"
+}

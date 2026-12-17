@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Editör
+.idea/
+*.swp
+
+# Node / Wrangler (projede npm yok, yalnızca yayın sırasında oluşabilir)
+node_modules/
+.wrangler/
+
+# Büyük ve gereksiz dosyalar repoya girmez
+docs/kitap.pdf
+*.pdf
