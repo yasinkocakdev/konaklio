@@ -1265,6 +1265,7 @@ a { text-underline-offset: .2em; transition: color .2s ease; }
   .scroll-hint { display: block; }
   .detail-carousel .carousel-item img { height: 380px; }
   .dest-tall { min-height: 300px; }
+  .dest-card .h3 { font-size: 1.35rem; }
   .about-img-tall { height: 340px; }
   .about-img-sm { height: 180px; }
   .cta-band { padding: 3rem 2rem; }
