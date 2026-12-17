@@ -63,5 +63,10 @@ Claude'un Yasin yokken verdiği kararlar:
   (`/olmayan-sayfa`) sorunsuz; çok derin bir adreste (`/a/b/c`) CSS yüklenmeyebilir. Göreli link
   kuralı (CLAUDE.md) bu yüzden bozulmadı.
 - **VS Code:** `.vscode/settings.json` Live Server kökünü `web/` yapıyor; `extensions.json` Live Server öneriyor.
+- **Kontrol:** 9 sayfa × 3 genişlik (390 / 768 / 1440 px) ekran görüntüsüyle bakıldı, yatay taşma yok.
+  Hamburger menü, açılır menü, carousel, accordion, modal ve telefondaki filtre paneli tıklanarak
+  denendi, konsolda hata yok. Bütün linkler ve resim yolları kontrol edildi, kırık link yok.
+- **Ortak navbar/footer:** Her sayfada aynı kod kopyalanmış durumda (JS olmadığı için mecburi).
+  Menüde bir şey değişirse 9 dosyada da değiştirmek gerekir.
 - **Doğrulama:** `html-validate` (standart kurallar) ile 9 sayfa 0 hata. W3C validator internet
   gerektirdiği için kullanılmadı; istersen https://validator.w3.org/ adresine dosya yükleyerek de bakabilirsin.
