@@ -1,0 +1,1281 @@
+/* ==========================================================================
+   Konaklio — ortak stil dosyası
+   Bütün sayfalar bu dosyayı kullanır. Bootstrap 5'ten SONRA yüklenir,
+   böylece buradaki kurallar Bootstrap'in varsayılanlarını ezebilir.
+
+   İçindekiler
+   1.  Yerel fontlar (@font-face)
+   2.  Renk ve ölçü değişkenleri (:root)
+   3.  Temel yazı stilleri
+   4.  Butonlar ve küçük bileşenler (badge, chip, yıldız)
+   5.  Navbar
+   6.  Hero + arama kutusu (ana sayfa)
+   7.  Bölüm başlıkları
+   8.  Otel kartları
+   9.  Bölge kartları (destinasyon)
+   10. "Nasıl çalışır" adımları
+   11. İç sayfa başlığı (page-hero)
+   12. Oteller sayfası: filtre paneli
+   13. Otel / oda detay: galeri, olanaklar, müsaitlik tablosu, takvim
+   14. Rezervasyon sayfası: adımlar, özet kartı
+   15. Kullanıcı paneli
+   16. Formlar
+   17. Footer
+   18. 404 sayfası
+   19. Medya sorguları (telefon / tablet / masaüstü)
+   ========================================================================== */
+
+
+/* --------------------------------------------------------------------------
+   1. Yerel fontlar
+   Fontlar web/fonts klasöründen gelir, internet gerekmez.
+   Fraunces: başlıklar (tırnaklı, karakterli). Manrope: gövde metni.
+   "latin-ext" dosyası Türkçe harfleri (ğ, ş, İ, ı …) içerir.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("../fonts/fraunces-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("../fonts/fraunces-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("../fonts/fraunces-latin-ext-wght-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Fraunces";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("../fonts/fraunces-latin-wght-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/manrope-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
+/* --------------------------------------------------------------------------
+   2. Renk ve ölçü değişkenleri
+   Palet: Akdeniz. Derin deniz mavisi-yeşili (sea), kiremit turuncusu (coral),
+   kum rengi zemin (sand). Bir rengi değiştirmek için yalnızca burayı değiştir.
+   -------------------------------------------------------------------------- */
+:root {
+  --k-ink: #10262e;          /* en koyu ton: başlıklar, footer zemini */
+  --k-ink-2: #1d3a44;
+  --k-sea: #0e6a6e;          /* ana marka rengi */
+  --k-sea-700: #0a5155;
+  --k-sea-100: #d9ecea;
+  --k-sea-50: #edf6f4;
+  --k-coral: #df6236;        /* vurgu: ana butonlar, fiyat */
+  --k-coral-700: #c24e25;
+  --k-coral-100: #fbe3d8;
+  --k-sand: #f8f3ea;         /* sayfa zemini */
+  --k-sand-200: #efe5d3;
+  --k-gold: #e3a133;         /* yıldızlar */
+  --k-muted: #5d6c70;        /* ikincil metin */
+  --k-line: #e7dfd0;         /* ince çizgiler */
+  --k-white: #ffffff;
+
+  --k-radius: 1.1rem;        /* kart köşeleri */
+  --k-radius-sm: .7rem;
+  --k-shadow-sm: 0 1px 2px rgba(16, 38, 46, .06), 0 2px 8px rgba(16, 38, 46, .05);
+  --k-shadow: 0 10px 30px -12px rgba(16, 38, 46, .25);
+  --k-shadow-lg: 0 30px 60px -20px rgba(16, 38, 46, .35);
+
+  --k-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --k-font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Bootstrap'in kendi değişkenlerini de kendi paletimize bağlıyoruz */
+  --bs-body-font-family: var(--k-font-body);
+  --bs-body-color: var(--k-ink);
+  --bs-body-bg: var(--k-sand);
+  --bs-border-color: var(--k-line);
+  --bs-link-color: var(--k-sea);
+  --bs-link-color-rgb: 14, 106, 110;
+  --bs-link-hover-color: var(--k-coral);
+  --bs-link-hover-color-rgb: 223, 98, 54;
+  --bs-primary: var(--k-sea);
+  --bs-primary-rgb: 14, 106, 110;
+  --bs-secondary-color: var(--k-muted);
+  --bs-border-radius: var(--k-radius-sm);
+  --bs-focus-ring-color: rgba(14, 106, 110, .25);
+}
+
+
+/* --------------------------------------------------------------------------
+   3. Temel yazı stilleri
+   -------------------------------------------------------------------------- */
+body {
+  font-family: var(--k-font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .display-font {
+  font-family: var(--k-font-display);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.12;
+  color: var(--k-ink);
+}
+h5, h6 {
+  font-weight: 700;
+  color: var(--k-ink);
+}
+
+/* Başlıktaki tek kelimeyi italik ve renkli vurgulamak için: <em class="accent"> */
+.accent {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--k-coral);
+}
+
+.text-muted-k { color: var(--k-muted) !important; }
+.text-sea { color: var(--k-sea) !important; }
+.text-coral { color: var(--k-coral) !important; }
+.bg-sand { background-color: var(--k-sand) !important; }
+.bg-sand-2 { background-color: var(--k-sand-200) !important; }
+.bg-sea-soft { background-color: var(--k-sea-50) !important; }
+
+a { text-underline-offset: .2em; transition: color .2s ease; }
+
+::selection { background: var(--k-coral-100); color: var(--k-ink); }
+
+/* Ekran okuyucuya özel "Ana içeriğe geç" bağlantısı: Tab ile görünür olur */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 2000;
+  padding: .5rem 1rem;
+  border-radius: .5rem;
+  background: var(--k-ink);
+  color: #fff;
+}
+.skip-link:focus { top: 1rem; color: #fff; }
+
+
+/* --------------------------------------------------------------------------
+   4. Butonlar ve küçük bileşenler
+   Bootstrap'in .btn yapısını kullanıp renkleri değişkenlerle değiştiriyoruz.
+   -------------------------------------------------------------------------- */
+.btn {
+  --bs-btn-font-weight: 700;
+  --bs-btn-padding-x: 1.15rem;
+  --bs-btn-padding-y: .62rem;
+  --bs-btn-border-radius: 999px;          /* hap şeklinde butonlar */
+  letter-spacing: .01em;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-lg { --bs-btn-padding-x: 1.6rem; --bs-btn-padding-y: .85rem; --bs-btn-font-size: 1.02rem; }
+
+/* Ana eylem butonu (Ara, Rezervasyon yap) — kiremit turuncusu */
+.btn-coral {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--k-coral);
+  --bs-btn-border-color: var(--k-coral);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--k-coral-700);
+  --bs-btn-hover-border-color: var(--k-coral-700);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--k-coral-700);
+  --bs-btn-active-border-color: var(--k-coral-700);
+  --bs-btn-focus-shadow-rgb: 223, 98, 54;
+  box-shadow: 0 8px 20px -8px rgba(223, 98, 54, .7);
+}
+.btn-coral:hover { box-shadow: 0 12px 24px -8px rgba(223, 98, 54, .75); }
+
+/* İkincil buton — deniz mavisi */
+.btn-sea {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--k-sea);
+  --bs-btn-border-color: var(--k-sea);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--k-sea-700);
+  --bs-btn-hover-border-color: var(--k-sea-700);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--k-sea-700);
+  --bs-btn-active-border-color: var(--k-sea-700);
+  --bs-btn-focus-shadow-rgb: 14, 106, 110;
+}
+.btn-outline-sea {
+  --bs-btn-color: var(--k-sea);
+  --bs-btn-border-color: rgba(14, 106, 110, .35);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--k-sea);
+  --bs-btn-hover-border-color: var(--k-sea);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--k-sea-700);
+  --bs-btn-active-border-color: var(--k-sea-700);
+  --bs-btn-focus-shadow-rgb: 14, 106, 110;
+}
+.btn-ghost-light {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: rgba(255, 255, 255, .55);
+  --bs-btn-hover-color: var(--k-ink);
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+}
+
+/* Yıldızlar (otel sınıfı) */
+.stars { color: var(--k-gold); font-size: .8rem; letter-spacing: .08em; white-space: nowrap; }
+
+/* Puan kutusu: "9,2" */
+.score {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.4rem;
+  padding: .2rem .5rem;
+  border-radius: .6rem .6rem .6rem .15rem;
+  background: var(--k-sea);
+  color: #fff;
+  font-weight: 800;
+  font-size: .9rem;
+  line-height: 1.3;
+}
+
+/* Müsaitlik rozetleri: Müsait / Son 2 oda / Dolu */
+.badge-avail, .badge-few, .badge-full, .badge-done, .badge-upcoming, .badge-cancel {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.badge-avail::before, .badge-few::before, .badge-full::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge-avail { background: #dcf1e5; color: #19734a; }
+.badge-few { background: #fdecd0; color: #9a5b00; }
+.badge-full { background: #f8dcdc; color: #a12f2f; }
+/* Rezervasyon geçmişi durumları */
+.badge-done { background: #e3ecee; color: #2f525c; }
+.badge-upcoming { background: var(--k-sea-100); color: var(--k-sea-700); }
+.badge-cancel { background: #f8dcdc; color: #a12f2f; }
+
+/* Küçük etiket ("chip"): olanak listeleri, filtre etiketleri */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .75rem;
+  border: 1px solid var(--k-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--k-ink-2);
+}
+.chip .bi { color: var(--k-sea); }
+
+/* Başlık üstündeki küçük üst yazı: "ÖNE ÇIKANLAR" */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .75rem;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--k-coral);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.6rem;
+  height: 2px;
+  background: currentColor;
+}
+
+/* Yuvarlak ikon kutusu */
+.icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--k-sea-50);
+  color: var(--k-sea);
+  font-size: 1.3rem;
+}
+
+
+/* --------------------------------------------------------------------------
+   5. Navbar
+   sticky-top: sayfa kayarken üstte kalır. Arka plan yarı saydam + bulanık.
+   -------------------------------------------------------------------------- */
+.site-nav {
+  background: rgba(248, 243, 234, .88);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  border-bottom: 1px solid rgba(16, 38, 46, .07);
+  padding-top: .8rem;
+  padding-bottom: .8rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-family: var(--k-font-display);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--k-ink);
+}
+.brand:hover { color: var(--k-ink); }
+.brand-mark { width: 2.1rem; height: 2.1rem; flex-shrink: 0; }
+.brand .brand-dot { color: var(--k-coral); }
+
+.site-nav .nav-link {
+  position: relative;
+  padding-left: .9rem !important;
+  padding-right: .9rem !important;
+  font-weight: 600;
+  color: var(--k-ink-2);
+}
+.site-nav .nav-link:hover { color: var(--k-sea); }
+/* Aktif sayfa: altında küçük turuncu çizgi */
+.site-nav .nav-link.active { color: var(--k-ink); }
+.site-nav .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: .9rem;
+  right: .9rem;
+  bottom: .15rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--k-coral);
+}
+.site-nav .navbar-toggler {
+  border: 0;
+  padding: .4rem .55rem;
+  border-radius: .6rem;
+  background: #fff;
+  box-shadow: var(--k-shadow-sm);
+}
+.site-nav .navbar-toggler:focus { box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); }
+
+.nav-user {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .3rem .9rem .3rem .3rem;
+  border: 1px solid var(--k-line);
+  border-radius: 999px;
+  background: #fff;
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--k-ink);
+  text-decoration: none;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.nav-user.active { border-color: var(--k-sea); box-shadow: 0 0 0 3px var(--k-sea-50); }
+.nav-user:hover { color: var(--k-ink); border-color: var(--k-sea-100); box-shadow: var(--k-shadow-sm); }
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--k-sea);
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+
+/* --------------------------------------------------------------------------
+   6. Hero + arama kutusu (ana sayfa)
+   Arka planda fotoğraf, üzerinde koyu degrade (yazı okunsun diye).
+   -------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 640px;
+  padding: 7rem 0 9rem;
+  color: #fff;
+  background:
+    linear-gradient(100deg, rgba(10, 30, 37, .86) 0%, rgba(10, 30, 37, .55) 45%, rgba(10, 30, 37, .1) 100%),
+    url("../images/hero-havuz.jpg") center 60% / cover no-repeat;
+  border-radius: 0 0 2.5rem 2.5rem;
+  overflow: hidden;
+}
+.hero h1 {
+  color: #fff;
+  font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+  font-weight: 500;
+  max-width: 14ch;
+}
+.hero h1 .accent { color: #ffb48f; }
+.hero .lead {
+  max-width: 36rem;
+  color: rgba(255, 255, 255, .85);
+  font-size: 1.15rem;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1.5rem;
+  padding: .4rem .9rem .4rem .45rem;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .1);
+  backdrop-filter: blur(6px);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.hero-badge span {
+  padding: .1rem .55rem;
+  border-radius: 999px;
+  background: var(--k-coral);
+  font-size: .75rem;
+  font-weight: 800;
+}
+.hero-meta { color: rgba(255, 255, 255, .8); font-size: .92rem; }
+.hero-meta .bi { color: #ffb48f; }
+
+/* Arama kutusu hero'nun altına taşar (negatif margin) */
+.search-wrap { position: relative; z-index: 5; margin-top: -5.5rem; }
+.search-card {
+  padding: 1.4rem;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: var(--k-shadow-lg);
+}
+.search-card .form-label {
+  margin-bottom: .3rem;
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--k-muted);
+}
+.search-field {
+  height: 100%;
+  padding: .7rem 1rem;
+  border: 1px solid var(--k-line);
+  border-radius: 1rem;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.search-field:focus-within { border-color: var(--k-sea); box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); }
+.search-field .form-control,
+.search-field .form-select {
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  box-shadow: none;
+  font-weight: 700;
+  color: var(--k-ink);
+}
+.search-field .form-select { background-position: right 0 center; }
+.search-field .bi { color: var(--k-sea); }
+.search-card .btn-search { height: 100%; min-height: 3.5rem; border-radius: 1rem; }
+
+
+/* --------------------------------------------------------------------------
+   7. Bölüm başlıkları
+   -------------------------------------------------------------------------- */
+.section { padding: 5.5rem 0; }
+.section-sm { padding: 3.5rem 0; }
+.section-title { font-size: clamp(1.9rem, 3.4vw, 2.75rem); margin-bottom: .75rem; }
+.section-lead { max-width: 38rem; color: var(--k-muted); font-size: 1.05rem; }
+
+/* İstatistik şeridi */
+.stat-strip { border-bottom: 1px solid var(--k-line); }
+.stat-item .stat-num {
+  font-family: var(--k-font-display);
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--k-sea);
+}
+.stat-item .stat-label { color: var(--k-muted); font-size: .9rem; font-weight: 600; }
+
+
+/* --------------------------------------------------------------------------
+   8. Otel kartları
+   Kartın tamamı tıklanabilir: içteki linke Bootstrap'in .stretched-link
+   sınıfı verildi. Hover'da kart hafifçe yükselir, resim yakınlaşır.
+   -------------------------------------------------------------------------- */
+.hotel-card {
+  position: relative;
+  height: 100%;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+  background: #fff;
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.hotel-card:hover {
+  transform: translateY(-6px);
+  border-color: transparent;
+  box-shadow: var(--k-shadow);
+}
+.hotel-card .card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.hotel-card .card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+.hotel-card:hover .card-media img { transform: scale(1.06); }
+/* Resmin üstündeki küçük etiketler */
+.media-tag {
+  position: absolute;
+  top: .85rem;
+  left: .85rem;
+  z-index: 2;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  font-size: .75rem;
+  font-weight: 800;
+  color: var(--k-ink);
+}
+.media-tag.tag-coral { background: var(--k-coral); color: #fff; }
+.media-fav {
+  position: absolute;
+  top: .75rem;
+  right: .75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: var(--k-coral);
+}
+.hotel-card .card-body { padding: 1.15rem 1.25rem 1.3rem; }
+.hotel-card .hotel-loc { font-size: .85rem; font-weight: 600; color: var(--k-muted); }
+.hotel-card .hotel-loc .bi { color: var(--k-coral); }
+.hotel-card h3 { font-size: 1.3rem; margin: .3rem 0 .55rem; }
+.hotel-card h3 a { color: var(--k-ink); text-decoration: none; }
+.hotel-card .amenities { display: flex; flex-wrap: wrap; gap: .9rem; font-size: .82rem; color: var(--k-muted); }
+.hotel-card .amenities .bi { color: var(--k-sea); margin-right: .2rem; }
+.hotel-card .card-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--k-line);
+}
+.price-from { font-size: .78rem; color: var(--k-muted); line-height: 1.2; }
+.price {
+  font-family: var(--k-font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--k-ink);
+}
+.price small { font-family: var(--k-font-body); font-size: .78rem; font-weight: 600; color: var(--k-muted); }
+
+/* Oteller sayfasındaki yatay (liste görünümü) kart */
+.hotel-card.hotel-row .card-media { aspect-ratio: auto; height: 100%; min-height: 230px; }
+
+
+/* --------------------------------------------------------------------------
+   9. Bölge kartları (ana sayfa "Nereye gidelim?")
+   -------------------------------------------------------------------------- */
+.dest-card {
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 220px;
+  border-radius: var(--k-radius);
+  overflow: hidden;
+  color: #fff;
+  text-decoration: none;
+  isolation: isolate;
+}
+.dest-card img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s ease;
+}
+.dest-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(16, 38, 46, 0) 35%, rgba(16, 38, 46, .82) 100%);
+}
+.dest-card:hover { color: #fff; }
+.dest-card:hover img { transform: scale(1.07); }
+.dest-card .dest-body { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.1rem; }
+.dest-card .h3 { color: #fff; font-family: var(--k-font-display); font-size: 1.6rem; margin: 0; }
+.dest-card .dest-count { font-size: .85rem; font-weight: 600; opacity: .88; }
+.dest-card .dest-arrow {
+  position: absolute;
+  right: 0;
+  bottom: .2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+  backdrop-filter: blur(4px);
+  transition: background-color .3s ease, transform .3s ease;
+}
+.dest-card:hover .dest-arrow { background: var(--k-coral); transform: rotate(-45deg); }
+.dest-tall { min-height: 464px; }
+
+
+/* --------------------------------------------------------------------------
+   10. "Nasıl çalışır" adımları
+   -------------------------------------------------------------------------- */
+.step-card {
+  position: relative;
+  height: 100%;
+  padding: 2rem 1.6rem 1.7rem;
+  border-radius: var(--k-radius);
+  background: #fff;
+  border: 1px solid var(--k-line);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.step-card:hover { transform: translateY(-4px); box-shadow: var(--k-shadow); }
+.step-num {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.4rem;
+  font-family: var(--k-font-display);
+  font-size: 3.2rem;
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--k-sand-200);
+}
+.step-card h3 { font-size: 1.3rem; margin: 1.2rem 0 .5rem; }
+.step-card p { margin: 0; color: var(--k-muted); }
+
+/* Yorum kartı */
+.quote-card {
+  height: 100%;
+  padding: 1.8rem;
+  border-radius: var(--k-radius);
+  background: var(--k-ink);
+  color: rgba(255, 255, 255, .85);
+}
+.quote-card blockquote {
+  margin-bottom: 1.4rem;
+  font-family: var(--k-font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #fff;
+}
+.quote-card .bi-quote { font-size: 2.2rem; color: var(--k-coral); line-height: 1; }
+.quote-card.light { background: #fff; border: 1px solid var(--k-line); color: var(--k-muted); }
+.quote-card.light blockquote { color: var(--k-ink); }
+
+/* Büyük çağrı alanı (CTA) */
+.cta-band {
+  position: relative;
+  padding: 4rem 3rem;
+  border-radius: 2rem;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(10, 81, 85, .95) 0%, rgba(10, 81, 85, .75) 50%, rgba(10, 81, 85, .2) 100%),
+    url("../images/deniz-teras.jpg") center / cover no-repeat;
+}
+.cta-band h2 { color: #fff; font-size: clamp(1.8rem, 3.2vw, 2.6rem); }
+.cta-band p { color: rgba(255, 255, 255, .85); max-width: 32rem; }
+
+
+/* Hakkımızda: fotoğraf kolajı ve ekip kartları */
+.about-img-tall { width: 100%; height: 440px; object-fit: cover; }
+.about-img-sm { width: 100%; height: 250px; object-fit: cover; }
+.about-badge { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 1.25rem; border-radius: 1rem; background: var(--k-coral); color: #fff; }
+.about-badge .stat-num { font-family: var(--k-font-display); font-size: 2.2rem; font-weight: 600; line-height: 1; }
+.team-card { height: 100%; padding: 1.75rem 1.25rem; border: 1px solid var(--k-line); border-radius: var(--k-radius); background: #fff; text-align: center; transition: transform .3s ease, box-shadow .3s ease; }
+.team-card:hover { transform: translateY(-4px); box-shadow: var(--k-shadow); }
+.team-avatar { display: inline-flex; align-items: center; justify-content: center; width: 4.5rem; height: 4.5rem; margin-bottom: 1rem; border-radius: 50%; background: var(--k-sea-100); color: var(--k-sea-700); font-family: var(--k-font-display); font-size: 1.5rem; font-weight: 600; }
+.team-avatar.alt { background: var(--k-coral-100); color: var(--k-coral-700); }
+
+
+/* --------------------------------------------------------------------------
+   11. İç sayfa başlığı (page-hero) + breadcrumb
+   -------------------------------------------------------------------------- */
+.page-hero {
+  position: relative;
+  padding: 3.5rem 0 3rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(223, 98, 54, .12) 0, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(14, 106, 110, .12) 0, transparent 45%),
+    var(--k-sand);
+  border-bottom: 1px solid var(--k-line);
+}
+.page-hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: .5rem; }
+.page-hero p { color: var(--k-muted); max-width: 40rem; margin: 0; }
+.breadcrumb { --bs-breadcrumb-divider-color: var(--k-muted); font-size: .88rem; font-weight: 600; margin-bottom: 1rem; }
+.breadcrumb a { color: var(--k-muted); text-decoration: none; }
+.breadcrumb a:hover { color: var(--k-sea); }
+.breadcrumb .active { color: var(--k-ink); }
+
+
+/* --------------------------------------------------------------------------
+   12. Oteller sayfası: filtre paneli
+   -------------------------------------------------------------------------- */
+.filter-card {
+  padding: 1.5rem;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+  background: #fff;
+}
+.filter-card h2 { font-size: 1.3rem; }
+.filter-group { padding: 1.1rem 0; border-top: 1px solid var(--k-line); }
+.filter-group:first-of-type { border-top: 0; padding-top: .5rem; }
+.filter-group legend,
+.filter-group .filter-title {
+  margin-bottom: .6rem;
+  font-family: var(--k-font-body);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--k-muted);
+}
+.filter-group .form-check { margin-bottom: .35rem; }
+.filter-group .form-check-label { display: flex; justify-content: space-between; width: 100%; font-weight: 600; font-size: .94rem; }
+.filter-group .form-check-label span { color: var(--k-muted); font-weight: 500; font-size: .85rem; }
+.form-check-input:checked { background-color: var(--k-sea); border-color: var(--k-sea); }
+.form-range::-webkit-slider-thumb { background: var(--k-coral); }
+.form-range::-moz-range-thumb { background: var(--k-coral); }
+
+/* Sonuç başlığı ve sıralama çubuğu */
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.results-bar h2 { font-size: 1.4rem; margin: 0; }
+
+/* Sayfalama */
+.pagination { --bs-pagination-color: var(--k-ink); --bs-pagination-active-bg: var(--k-sea); --bs-pagination-active-border-color: var(--k-sea); --bs-pagination-border-radius: 999px; --bs-pagination-hover-color: var(--k-sea); gap: .35rem; }
+.pagination .page-link { border-radius: 999px !important; min-width: 2.5rem; text-align: center; font-weight: 700; }
+
+
+/* --------------------------------------------------------------------------
+   13. Otel / oda detay sayfaları
+   -------------------------------------------------------------------------- */
+/* Galeri: masaüstünde 1 büyük + 4 küçük resim ızgarası */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 210px 210px;
+  gap: .6rem;
+  border-radius: 1.4rem;
+  overflow: hidden;
+}
+.gallery-grid img { width: 100%; height: 100%; object-fit: cover; transition: filter .3s ease; }
+.gallery-grid img:hover { filter: brightness(1.08); }
+.gallery-grid .g-main { grid-row: span 2; }
+
+/* Carousel (Bootstrap) — yuvarlak köşeli */
+.detail-carousel { border-radius: 1.4rem; overflow: hidden; box-shadow: var(--k-shadow); }
+.detail-carousel .carousel-item img { height: 460px; object-fit: cover; }
+.detail-carousel .carousel-caption {
+  left: 1.5rem;
+  right: auto;
+  bottom: 1.25rem;
+  padding: .4rem .9rem;
+  border-radius: 999px;
+  background: rgba(16, 38, 46, .6);
+  backdrop-filter: blur(4px);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.detail-carousel .carousel-indicators [data-bs-target] { width: .55rem; height: .55rem; border-radius: 50%; border: 0; }
+
+.detail-title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: .4rem; }
+.detail-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; color: var(--k-muted); font-weight: 600; font-size: .95rem; }
+
+/* Olanaklar ızgarası */
+.amenity {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius-sm);
+  background: #fff;
+  font-weight: 600;
+  font-size: .94rem;
+  height: 100%;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.amenity:hover { border-color: var(--k-sea-100); transform: translateY(-2px); }
+.amenity .bi { font-size: 1.25rem; color: var(--k-sea); }
+
+/* İçerik kutusu (beyaz panel) */
+.panel {
+  padding: 1.75rem;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+  background: #fff;
+}
+.panel-title { font-size: 1.55rem; margin-bottom: 1.1rem; }
+
+/* Müsaitlik tablosu */
+.avail-table { --bs-table-bg: transparent; margin: 0; vertical-align: middle; }
+.avail-table thead th {
+  padding-top: .9rem;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid var(--k-line);
+  background: var(--k-sea-50);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--k-sea-700);
+  white-space: nowrap;
+}
+.avail-table td { padding-top: 1rem; padding-bottom: 1rem; border-color: var(--k-line); }
+.avail-table tbody tr { transition: background-color .2s ease; }
+.avail-table tbody tr:hover { background: var(--k-sand); }
+.room-thumb { width: 84px; height: 64px; object-fit: cover; border-radius: .6rem; flex-shrink: 0; }
+.room-name { font-weight: 800; color: var(--k-ink); text-decoration: none; }
+.room-name:hover { color: var(--k-sea); }
+/* position: relative → tablodaki gizli (visually-hidden) metinler kaydırma kutusunun dışına taşmasın */
+.table-responsive { position: relative; }
+.table-wrap { border: 1px solid var(--k-line); border-radius: var(--k-radius); overflow: hidden; background: #fff; }
+
+/* Galerinin sağındaki iki fotoğraf (carousel ile aynı yükseklikte) */
+.side-photo { width: 100%; height: calc((460px - 1rem) / 2); object-fit: cover; border-radius: 1.4rem; }
+
+/* Müsaitlik tablosundaki gece ikonları */
+.n-free { color: #1f8a57; }
+.n-few { color: #c27a00; }
+.n-full { color: #c0392b; }
+.avail-table .bi { font-size: 1.1rem; }
+.avail-table td .bi-person-fill, .avail-table td .bi-person { font-size: 1rem; color: var(--k-ink-2); }
+
+/* Büyük puan rakamı (yorumlar) */
+.big-score { font-family: var(--k-font-display); font-size: 3.6rem; font-weight: 600; line-height: 1; color: var(--k-sea); }
+
+/* Fiyat / rezervasyon yan kartı (sticky: kayarken yerinde kalır) */
+.booking-aside { position: sticky; top: 6.5rem; }
+.price-card {
+  padding: 1.6rem;
+  border-radius: var(--k-radius);
+  background: #fff;
+  border: 1px solid var(--k-line);
+  box-shadow: var(--k-shadow);
+}
+.price-card .price { font-size: 2rem; }
+
+/* Müsaitlik takvimi (oda detay) — tablo ile yapıldı */
+.cal-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: .3rem; }
+.cal-table th { text-align: center; font-size: .74rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--k-muted); padding-bottom: .3rem; }
+.cal-table abbr { text-decoration: none; cursor: default; }
+.cal-table td {
+  height: 3.3rem;
+  padding: .3rem;
+  border-radius: .6rem;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 700;
+  font-size: .95rem;
+  line-height: 1.1;
+}
+.cal-table td small { display: block; font-size: .66rem; font-weight: 700; opacity: .85; }
+.cal-table td.empty { background: transparent; }
+.cal-table td.free { background: #dcf1e5; color: #19734a; }
+.cal-table td.few { background: #fdecd0; color: #9a5b00; }
+.cal-table td.full { background: #f3e4e4; color: #a12f2f; text-decoration: line-through; }
+.cal-table td.selected { background: var(--k-sea); color: #fff; box-shadow: 0 6px 14px -6px rgba(14, 106, 110, .8); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .85rem; font-weight: 600; color: var(--k-muted); }
+.cal-legend i { display: inline-block; width: .85rem; height: .85rem; border-radius: .25rem; margin-right: .35rem; vertical-align: -1px; }
+
+.cal-legend .lg-free { background: #dcf1e5; }
+.cal-legend .lg-few { background: #fdecd0; }
+.cal-legend .lg-full { background: #f3e4e4; }
+.cal-legend .lg-sel { background: var(--k-sea); }
+
+/* Oda özellik listesi */
+.spec-list { list-style: none; padding: 0; margin: 0; }
+.spec-list li { display: flex; align-items: center; gap: .7rem; padding: .6rem 0; border-bottom: 1px dashed var(--k-line); font-weight: 600; }
+.spec-list li:last-child { border-bottom: 0; }
+.spec-list .bi { color: var(--k-sea); font-size: 1.1rem; }
+
+/* Puan çubukları (yorumlar) */
+.rating-bar { display: grid; grid-template-columns: 7rem 1fr 2.2rem; align-items: center; gap: .75rem; font-size: .9rem; font-weight: 600; margin-bottom: .55rem; }
+.rating-bar .progress { height: .45rem; background: var(--k-sand-200); }
+.rating-bar .progress-bar { background: var(--k-sea); }
+
+/* Accordion (Sık sorulanlar) */
+.accordion { --bs-accordion-border-color: var(--k-line); --bs-accordion-active-bg: var(--k-sea-50); --bs-accordion-active-color: var(--k-ink); --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); --bs-accordion-border-radius: var(--k-radius); --bs-accordion-inner-border-radius: var(--k-radius); }
+.accordion-button { font-weight: 700; }
+
+
+/* --------------------------------------------------------------------------
+   14. Rezervasyon sayfası
+   -------------------------------------------------------------------------- */
+/* Üstteki adım göstergesi: 1 Oda — 2 Bilgiler — 3 Ödeme */
+.stepper { display: flex; align-items: center; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.stepper li { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: .92rem; color: var(--k-muted); }
+.stepper li .step-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 2px solid var(--k-line);
+  background: #fff;
+  font-size: .85rem;
+}
+.stepper li.done .step-dot { background: var(--k-sea); border-color: var(--k-sea); color: #fff; }
+.stepper li.current { color: var(--k-ink); }
+.stepper li.current .step-dot { border-color: var(--k-coral); color: var(--k-coral); }
+.stepper .step-line { flex: 1; height: 2px; min-width: 1.5rem; background: var(--k-line); }
+
+/* legend: Bootstrap'te float:left + width:100%; böylece çerçevenin içinde başlık gibi durur */
+.form-section-title { float: left; width: 100%; padding: 0; font-family: var(--k-font-display); font-weight: 600; line-height: 1.2; display: flex; align-items: center; gap: .75rem; font-size: 1.35rem; margin-bottom: 1.25rem; }
+.form-section-title .n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--k-coral-100);
+  color: var(--k-coral-700);
+  font-family: var(--k-font-body);
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+/* Oda seçimi: radio butonlu kartlar */
+.room-option { position: relative; }
+.room-option .form-check-input { position: absolute; top: 1.1rem; right: 1.1rem; width: 1.25rem; height: 1.25rem; margin: 0; }
+.room-option label {
+  display: flex;
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem;
+  border: 2px solid var(--k-line);
+  border-radius: var(--k-radius);
+  background: #fff;
+  cursor: pointer;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.room-option label:hover { border-color: var(--k-sea-100); }
+.room-option .form-check-input:checked + label { border-color: var(--k-sea); box-shadow: 0 0 0 4px var(--k-sea-50); }
+.room-option .form-check-input:disabled + label { opacity: .55; cursor: not-allowed; }
+
+/* Özet kartı */
+.summary-card { border-radius: var(--k-radius); overflow: hidden; background: #fff; border: 1px solid var(--k-line); box-shadow: var(--k-shadow); }
+.summary-card .summary-media { position: relative; height: 170px; }
+.summary-card .summary-media img { width: 100%; height: 100%; object-fit: cover; }
+.summary-card .summary-body { padding: 1.4rem 1.5rem 1.5rem; }
+.summary-line { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; font-size: .95rem; }
+.summary-line span:first-child { color: var(--k-muted); }
+.summary-line span:last-child { font-weight: 700; text-align: right; }
+.summary-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: .75rem; padding-top: 1rem; border-top: 2px dashed var(--k-line); }
+.summary-total .price { font-size: 1.9rem; color: var(--k-coral); }
+.trust-list { list-style: none; padding: 0; margin: 0; font-size: .88rem; color: var(--k-muted); }
+.trust-list li { display: flex; gap: .55rem; padding: .25rem 0; }
+.trust-list .bi { color: var(--k-sea); }
+
+/* Sayı seçici: [-] 2 [+] görünümü (yalnız görsel, input number) */
+.guest-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px dashed var(--k-line); }
+.guest-row:last-child { border-bottom: 0; }
+.guest-row .form-control { max-width: 6rem; text-align: center; font-weight: 800; }
+
+
+/* --------------------------------------------------------------------------
+   15. Kullanıcı paneli
+   -------------------------------------------------------------------------- */
+.dash-side { position: sticky; top: 6.5rem; }
+.profile-card { border-radius: var(--k-radius); overflow: hidden; background: #fff; border: 1px solid var(--k-line); }
+.profile-cover { height: 90px; background: linear-gradient(120deg, var(--k-sea) 0%, var(--k-sea-700) 60%, var(--k-coral) 140%); }
+.profile-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  margin-top: -2.6rem;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: var(--k-coral);
+  color: #fff;
+  font-family: var(--k-font-display);
+  font-size: 1.9rem;
+  font-weight: 600;
+}
+.level-badge { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .7rem; border-radius: 999px; background: #fff3dc; color: #8a5a00; font-size: .78rem; font-weight: 800; }
+
+.dash-nav .list-group-item {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem 1rem;
+  border: 0;
+  border-radius: .75rem !important;
+  font-weight: 700;
+  color: var(--k-ink-2);
+  background: transparent;
+}
+.dash-nav .list-group-item .bi { color: var(--k-muted); font-size: 1.1rem; }
+.dash-nav .list-group-item:hover { background: var(--k-sand); }
+.dash-nav .list-group-item.active { background: var(--k-sea); color: #fff; }
+.dash-nav .list-group-item.active .bi { color: #fff; }
+.dash-nav .count { margin-left: auto; padding: .05rem .5rem; border-radius: 999px; background: var(--k-coral-100); color: var(--k-coral-700); font-size: .75rem; }
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+  background: #fff;
+}
+.stat-card .stat-num { font-family: var(--k-font-display); font-size: 1.75rem; font-weight: 600; line-height: 1; }
+.stat-card .stat-label { font-size: .82rem; font-weight: 600; color: var(--k-muted); }
+
+/* Yaklaşan rezervasyon kartı */
+.upcoming-card { border-radius: var(--k-radius); overflow: hidden; background: var(--k-ink); color: rgba(255, 255, 255, .85); }
+.upcoming-card img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.upcoming-card h3 { color: #fff; font-size: 1.6rem; }
+.upcoming-card .date-box { padding: .75rem 1rem; border-radius: .8rem; background: rgba(255, 255, 255, .08); }
+.upcoming-card .date-box .lbl { font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .6); }
+.upcoming-card .date-box .val { font-weight: 800; color: #fff; }
+.countdown { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 999px; background: var(--k-coral); color: #fff; font-size: .8rem; font-weight: 800; }
+
+.history-table td, .history-table th { white-space: nowrap; }
+.history-table td:first-child { white-space: normal; min-width: 15rem; }
+.history-table .room-thumb { width: 56px; height: 48px; }
+.btn-icon { --bs-btn-padding-x: .55rem; --bs-btn-padding-y: .3rem; }
+.history-table .booking-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .85rem; color: var(--k-muted); }
+
+/* Navs/tabs (Bootstrap nav-pills) — panel içindeki filtre sekmeleri */
+.nav-pills-k { gap: .4rem; }
+.nav-pills-k .nav-link { border-radius: 999px; padding: .4rem 1rem; font-weight: 700; font-size: .9rem; color: var(--k-ink-2); background: #fff; border: 1px solid var(--k-line); }
+.nav-pills-k .nav-link.active { background: var(--k-ink); border-color: var(--k-ink); color: #fff; }
+
+
+/* --------------------------------------------------------------------------
+   16. Formlar
+   -------------------------------------------------------------------------- */
+.form-label { font-weight: 700; font-size: .9rem; color: var(--k-ink-2); }
+.form-control, .form-select {
+  padding: .7rem .95rem;
+  border-color: var(--k-line);
+  border-radius: .75rem;
+  background-color: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.form-control:focus, .form-select:focus { border-color: var(--k-sea); box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); }
+.form-control::placeholder { color: #9aa6a9; }
+.form-text { color: var(--k-muted); }
+.input-group-text { border-color: var(--k-line); background: var(--k-sand); color: var(--k-sea); border-radius: .75rem; }
+
+.contact-info-item { display: flex; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px dashed rgba(255, 255, 255, .15); }
+.contact-info-item:last-child { border-bottom: 0; }
+.contact-aside { padding: 2rem; border-radius: var(--k-radius); background: var(--k-ink); color: rgba(255, 255, 255, .8); height: 100%; }
+.contact-aside h2 { color: #fff; }
+.contact-aside .icon-circle { background: rgba(255, 255, 255, .08); color: #ffb48f; }
+.contact-aside a { color: #fff; }
+
+/* Harita yerine stilize kutu (internetten harita çekmiyoruz) */
+.map-box {
+  position: relative;
+  min-height: 260px;
+  border-radius: var(--k-radius);
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(14, 106, 110, .08) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(14, 106, 110, .08) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--k-sea-50);
+}
+.map-box .map-pin { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -100%); font-size: 2.6rem; color: var(--k-coral); filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .2)); }
+.map-box .map-label { position: absolute; left: 50%; top: 50%; transform: translateX(-50%); padding: .35rem .85rem; border-radius: 999px; background: #fff; font-size: .85rem; font-weight: 700; box-shadow: var(--k-shadow-sm); white-space: nowrap; }
+
+
+/* --------------------------------------------------------------------------
+   17. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  margin-top: 5rem;
+  padding: 4.5rem 0 2rem;
+  background: var(--k-ink);
+  color: rgba(255, 255, 255, .7);
+  font-size: .95rem;
+}
+.site-footer .brand { color: #fff; }
+.site-footer h2 {
+  margin-bottom: 1rem;
+  font-family: var(--k-font-body);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin-bottom: .55rem; }
+.site-footer a { color: rgba(255, 255, 255, .7); text-decoration: none; }
+.site-footer a:hover { color: #ffb48f; }
+.site-footer .social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+.site-footer .social a:hover { background: var(--k-coral); border-color: var(--k-coral); color: #fff; }
+.site-footer .form-control { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .15); color: #fff; }
+.site-footer .form-control::placeholder { color: rgba(255, 255, 255, .45); }
+.footer-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, .1); font-size: .85rem; }
+
+
+/* --------------------------------------------------------------------------
+   18. 404 sayfası
+   -------------------------------------------------------------------------- */
+.notfound { padding: 6rem 0 2rem; text-align: center; }
+.notfound-num {
+  font-family: var(--k-font-display);
+  font-size: clamp(7rem, 22vw, 13rem);
+  font-weight: 700;
+  font-style: italic;
+  line-height: .9;
+  background: linear-gradient(180deg, var(--k-sea) 0%, var(--k-sea) 55%, var(--k-coral) 55%, var(--k-coral) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.notfound .wave { width: 100%; max-width: 420px; height: auto; margin: 1rem auto 2rem; display: block; }
+
+
+/* --------------------------------------------------------------------------
+   19. Medya sorguları
+   Bootstrap'in kırılma noktalarıyla aynı: 576 / 768 / 992 / 1200 px.
+   Önce masaüstü yazıldı, aşağıda küçük ekranlar için düzeltmeler var.
+   -------------------------------------------------------------------------- */
+
+/* Büyük tablet / küçük dizüstü (992 px altı) */
+@media (max-width: 991.98px) {
+  /* Açılan hamburger menü beyaz kart gibi görünsün */
+  .site-nav .navbar-collapse {
+    margin-top: .8rem;
+    padding: .75rem;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: var(--k-shadow);
+  }
+  .site-nav .nav-link.active::after { display: none; }
+  .site-nav .nav-link.active { background: var(--k-sea-50); border-radius: .6rem; }
+
+  .hero { min-height: auto; padding: 5rem 0 8rem; border-radius: 0 0 1.75rem 1.75rem; }
+  .section { padding: 4rem 0; }
+  .booking-aside, .dash-side { position: static; }
+  .detail-carousel .carousel-item img { height: 380px; }
+  .dest-tall { min-height: 300px; }
+  .about-img-tall { height: 340px; }
+  .about-img-sm { height: 180px; }
+  .cta-band { padding: 3rem 2rem; }
+}
+
+/* Tablet (768 px altı) */
+@media (max-width: 767.98px) {
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 140px; }
+  .gallery-grid .g-main { grid-column: span 2; grid-row: auto; }
+  .gallery-grid .g-hide-sm { display: none; }
+  .hotel-card.hotel-row .card-media { aspect-ratio: 16 / 10; min-height: 0; }
+  .stepper .step-text { display: none; }
+  .stepper li.current .step-text { display: inline; }
+  .site-footer { margin-top: 3.5rem; }
+}
+
+/* Telefon (576 px altı) */
+@media (max-width: 575.98px) {
+  body { font-size: .97rem; }
+  .brand { font-size: 1.35rem; }
+  .hero { padding: 3.5rem 0 7.5rem; background-position: 70% center; }
+  .hero .lead { font-size: 1.02rem; }
+  .search-wrap { margin-top: -6rem; }
+  .search-card { padding: 1rem; border-radius: 1.2rem; }
+  .section { padding: 3.25rem 0; }
+  .page-hero { padding: 2.5rem 0 2rem; }
+  .panel, .price-card, .filter-card { padding: 1.25rem; }
+  .detail-carousel .carousel-item img { height: 260px; }
+  .cta-band { padding: 2.25rem 1.5rem; border-radius: 1.4rem; }
+  .cal-table { border-spacing: .15rem; }
+  .cal-table td { height: 2.7rem; font-size: .85rem; padding: .15rem; }
+  .cal-table td small { display: none; }
+  .rating-bar { grid-template-columns: 5.5rem 1fr 2rem; }
+  .stat-item .stat-num { font-size: 1.7rem; }
+}
+
+/* Hareket azaltma tercihi olan kullanıcılar için animasyonları kapat */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
