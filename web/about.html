@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport: telefonda sayfanın ekran genişliğine göre ölçeklenmesi için şart -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Konaklio, Antalya kıyısındaki otelleri tek yerde karşılaştırmak için kurulmuş küçük ölçekli bir rezervasyon platformudur.">
+  <meta name="theme-color" content="#0e6a6e">
+  <title>Hakkımızda · Konaklio</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Önce Bootstrap ve ikonlar, en son kendi stilimiz (böylece onları ezebilir) -->
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">Ana içeriğe geç</a>
+
+  <!-- ===== NAVBAR: tüm sayfalarda aynı. Telefonda hamburger menüye dönüşür (navbar-expand-lg) ===== -->
+  <header>
+    <nav class="navbar navbar-expand-lg sticky-top site-nav" aria-label="Ana menü">
+      <div class="container">
+        <a class="navbar-brand brand" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0e6a6e"/>
+            <circle cx="20" cy="17.5" r="7.5" fill="#df6236"/>
+            <rect x="0" y="24" width="40" height="16" fill="#0e6a6e"/>
+            <path d="M6 26.5c3.5 0 3.5-2.5 7-2.5s3.5 2.5 7 2.5 3.5-2.5 7-2.5 3.5 2.5 7 2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M10 32c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" stroke="#f8f3ea" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Konaklio<span class="brand-dot">.</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#anaMenu" aria-controls="anaMenu" aria-expanded="false" aria-label="Menüyü aç/kapat">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="anaMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Ana Sayfa</a></li>
+            <li class="nav-item"><a class="nav-link" href="hotels.html">Oteller</a></li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">Hakkımızda</a></li>
+            <li class="nav-item"><a class="nav-link" href="contact.html">İletişim</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a class="nav-user" href="dashboard.html">
+              <span class="avatar">DA</span>
+              Panelim
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="icerik">
+
+    <section class="page-hero">
+      <div class="container">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Ana Sayfa</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Hakkımızda</li>
+          </ol>
+        </nav>
+        <h1>Kıyıyı tanıyan <em class="accent">küçük bir ekip</em></h1>
+        <p>Konaklio, Antalya'nın koylarını adım adım gezmiş bir ekibin, "keşke tüm otelleri tek ekranda görebilsek" isteğiyle başladı.</p>
+      </div>
+    </section>
+
+    <!-- ===== HİKÂYE: iki sütun, resim + metin ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-7">
+                <img class="img-fluid rounded-4 about-img-tall" src="images/kas-sokak.jpg" alt="Kaş'ta begonvillerle kaplı taş sokak">
+              </div>
+              <div class="col-5 d-flex flex-column gap-3">
+                <img class="img-fluid rounded-4 about-img-sm" src="images/deniz-teras.jpg" alt="Denize bakan terasta masa ve sandalyeler">
+                <div class="about-badge">
+                  <div class="stat-num">2021</div>
+                  <div class="small">Kaş'ta, 12 otelle başladık</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <p class="eyebrow">Hikâyemiz</p>
+            <h2 class="section-title">Her odayı <em class="accent">kendimiz gördük</em></h2>
+            <p>Listelediğimiz her oteli ekibimizden biri ziyaret ediyor; odaları, plajı, kahvaltıyı kendisi deniyor. Fotoğraflar ve açıklamalar bu ziyaretlerden çıkıyor.</p>
+            <p>Bugün Side'den Kaş'a 7 ilçede 120'den fazla otelle çalışıyoruz. Amacımız büyümek değil, misafirin "bu odayı seçtim, tam da beklediğim gibiydi" demesi.</p>
+            <ul class="spec-list mt-4">
+              <li><i class="bi bi-patch-check"></i> Her otel yerinde ziyaret edilir</li>
+              <li><i class="bi bi-calendar2-check"></i> Müsaitlik otelin kendi sisteminden gelir</li>
+              <li><i class="bi bi-cash-stack"></i> Gizli ücret yok: gördüğün fiyat, ödediğin fiyat</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DEĞERLER: 3 kart ===== -->
+    <section class="section bg-sand-2">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="eyebrow">Değerlerimiz</p>
+          <h2 class="section-title">Neye <em class="accent">önem veriyoruz?</em></h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="step-card">
+              <span class="icon-circle"><i class="bi bi-eye"></i></span>
+              <h3>Şeffaflık</h3>
+              <p>Dolu odayı "müsait" göstermiyoruz. Vergiler ve indirimler fiyat özetinde satır satır yazar.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-card">
+              <span class="icon-circle"><i class="bi bi-flower1"></i></span>
+              <h3>Yerel işletmeler</h3>
+              <p>Otellerimizin yarısından fazlası aile işletmesi. Komisyonumuzu büyük zincirlerden düşük tutuyoruz.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="step-card">
+              <span class="icon-circle"><i class="bi bi-headset"></i></span>
+              <h3>Gerçek destek</h3>
+              <p>Telefonu açan kişi Antalya'da oturuyor. Sorununu otelle birlikte, aynı gün çözüyoruz.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EKİP ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+          <div>
+            <p class="eyebrow">Ekip</p>
+            <h2 class="section-title mb-0">Konaklio'yu <em class="accent">yapanlar</em></h2>
+          </div>
+          <a class="btn btn-outline-sea" href="contact.html">Bize ulaşın <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+          <div class="col-6 col-lg-3">
+            <div class="team-card">
+              <span class="team-avatar">AY</span>
+              <h3 class="h5 mb-0">Ayşe Yılmaz</h3>
+              <p class="small text-muted-k mb-0">Kurucu · Otel ilişkileri</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="team-card">
+              <span class="team-avatar alt">EK</span>
+              <h3 class="h5 mb-0">Emre Kara</h3>
+              <p class="small text-muted-k mb-0">Yazılım</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="team-card">
+              <span class="team-avatar">ZŞ</span>
+              <h3 class="h5 mb-0">Zeynep Şahin</h3>
+              <p class="small text-muted-k mb-0">Tasarım</p>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="team-card">
+              <span class="team-avatar alt">CÖ</span>
+              <h3 class="h5 mb-0">Can Özdemir</h3>
+              <p class="small text-muted-k mb-0">Misafir destek</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJE NOTU: bu sitenin bir ders projesi olduğunu açıklar ===== -->
+    <section class="pb-2">
+      <div class="container">
+        <div class="panel d-flex flex-column flex-md-row gap-4 align-items-md-center">
+          <span class="icon-circle"><i class="bi bi-mortarboard"></i></span>
+          <div>
+            <h2 class="h4 mb-1">Bu bir ders projesidir</h2>
+            <p class="mb-0 text-muted-k">Konaklio, Web Tasarım dersi için HTML5, CSS3 ve Bootstrap 5 ile hazırlanmış bir prototiptir. Oteller, kişiler ve fiyatlar kurgusaldır. Gerçek müsaitlik ve kayıtlı rezervasyon geçmişi, projenin ASP.NET Core MVC + Entity Framework Core aşamasında eklenecektir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER: tüm sayfalarda aynı ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4">
+          <a class="brand mb-3 text-decoration-none" href="index.html">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect width="40" height="40" rx="11" fill="#0e6a6e"/>
+            <circle cx="20" cy="17.5" r="7.5" fill="#df6236"/>
+            <rect x="0" y="24" width="40" height="16" fill="#0e6a6e"/>
+            <path d="M6 26.5c3.5 0 3.5-2.5 7-2.5s3.5 2.5 7 2.5 3.5-2.5 7-2.5 3.5 2.5 7 2.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M10 32c2.5 0 2.5-1.8 5-1.8s2.5 1.8 5 1.8 2.5-1.8 5-1.8 2.5 1.8 5 1.8" stroke="#f8f3ea" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span>Konaklio<span class="brand-dot">.</span></span>
+          </a>
+          <p class="mb-4">Antalya kıyılarındaki butik otellerden büyük tatil köylerine kadar, kalacak yerini karşılaştır, müsaitliği gör, birkaç adımda ayırt.</p>
+          <div class="social d-flex gap-2">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Keşfet</h2>
+          <ul>
+            <li><a href="hotels.html">Tüm oteller</a></li>
+            <li><a href="hotel-detail.html">Lavanta Koyu Resort</a></li>
+            <li><a href="room-detail.html">Deluxe deniz manzaralı oda</a></li>
+            <li><a href="booking.html">Rezervasyon yap</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Konaklio</h2>
+          <ul>
+            <li><a href="about.html">Hakkımızda</a></li>
+            <li><a href="contact.html">İletişim</a></li>
+            <li><a href="dashboard.html">Kullanıcı paneli</a></li>
+            <li><a href="404.html">Yardım merkezi</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-4">
+          <h2>Fırsatları kaçırma</h2>
+          <p>Erken rezervasyon indirimleri ayda bir e-postanda.</p>
+          <!-- Form veri göndermez (statik site). Gönderim ASP.NET aşamasında eklenecek. -->
+          <form class="d-flex gap-2" action="#" method="get">
+            <label class="visually-hidden" for="bulten">E-posta adresin</label>
+            <input class="form-control" id="bulten" type="email" placeholder="ornek@mail.com" required>
+            <button class="btn btn-coral text-nowrap" type="submit">Abone ol</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <p class="mb-0">© 2026 Konaklio. Tüm oteller ve fiyatlar kurgusaldır.</p>
+        <p class="mb-0">Web Tasarım dersi projesi · Yasin Koçak</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS: yalnızca hamburger menü, carousel ve accordion için. Kendi JS kodumuz yok. -->
+  <script src="js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
