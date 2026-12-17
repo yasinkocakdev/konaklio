@@ -1,0 +1,13 @@
+// Cloudflare Workers ayarı (yalnızca statik dosyalar, sunucu kodu yok)
+// Cloudflare panelinde: build komutu yok, deploy komutu "npx wrangler deploy", kök dizin "/".
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "konaklio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Yayınlanacak klasör: sitenin tüm HTML, CSS, JS, font ve resimleri
+    "directory": "./web",
+    // Olmayan bir adrese gidilirse web/404.html gösterilir
+    "not_found_handling": "404-page"
+  }
+}
