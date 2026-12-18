@@ -190,7 +190,7 @@ yorumlar kurgusaldır; fotoğraflar temsilîdir. Logo ve 404 çizimi SVG olarak 
 | `oda-standart.jpg` | [stocksnap](https://stocksnap.io/photo/modern-room-ORRHZ1VULX) | World Travel Adventures | CC0 |
 | `oda-banyo.jpg` | [wikimedia](https://commons.wikimedia.org/wiki/File:Phoenix_bathroom_Residence_Inn_Marriott_hotel_with_towels_and_shower.JPG) | Tomwsulcer | CC0 |
 | `oda-aile.jpg` | [flickr](https://www.flickr.com/photos/137050026@N05/22558458118) | wegodi | Public Domain Mark |
-| `oda-suit.jpg` | [flickr](https://www.flickr.com/photos/96511847@N04/9202944918) | Foto Miki Digital | Public Domain Mark |
+| `oda-suit.jpg` | [wikimedia](https://commons.wikimedia.org/wiki/File:MC_%E6%BE%B3%E9%96%80_Macau_Cotai_%E4%B8%8A%E8%92%B2%E4%BA%AC_Grand_Lisboa_Palace_%E9%85%92%E5%BA%97_hotel_room_bed_n_pillows_November_2024_R12S_08.jpg) | JohnLEE Brothers | CC0 |
 | `oda-klasik.jpg` | [flickr](https://www.flickr.com/photos/80223459@N05/17157015782) | YellowstoneNPS | Public Domain Mark |
 
 </details>
