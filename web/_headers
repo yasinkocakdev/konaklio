@@ -1,0 +1,8 @@
+# Cloudflare Workers güvenlik başlıkları (bu dosya sitede yayınlanmaz, Cloudflare okur).
+# CSP: her şey yalnızca bu siteden ('self') yüklenir. img-src'deki data:, Bootstrap'in
+# CSS içine gömülü SVG ikonları (menü düğmesi, seçim oku, onay kutusu) içindir.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'

@@ -160,7 +160,7 @@ Cloudflare panelinde repo bağlanır: build komutu yok, deploy komutu `npx wrang
 
 ## Görsel kaynakları
 
-Bütün fotoğraflar [Openverse](https://openverse.org) üzerinden bulunmuş, **CC0** ya da **Public Domain Mark**
+Bütün fotoğraflar [Openverse](https://openverse.org) ya da [Wikimedia Commons](https://commons.wikimedia.org) üzerinden bulunmuş, **CC0** ya da **Public Domain Mark**
 lisanslı (atıf zorunlu değil, yine de kaynak gösterilmiştir). Otel adları, kişiler, fiyatlar ve
 yorumlar kurgusaldır; fotoğraflar temsilîdir. Logo ve 404 çizimi SVG olarak elle çizildi.
 
@@ -185,10 +185,10 @@ yorumlar kurgusaldır; fotoğraflar temsilîdir. Logo ve 404 çizimi SVG olarak 
 | `kas-sokak.jpg` | [flickr](https://www.flickr.com/photos/92947007@N03/49217200586) | Luc Coekaerts from Tessenderlo | CC0 |
 | `kas-koy.jpg` | [flickr](https://www.flickr.com/photos/92947007@N03/49217200481) | Luc Coekaerts from Tessenderlo | CC0 |
 | `sahil.jpg` | [stocksnap](https://stocksnap.io/photo/beach-sand-ES9MSURD76) | Alexandre Perotto | CC0 |
-| `oda-deluxe.jpg` | [flickr](https://www.flickr.com/photos/96511847@N04/9200061871) | Foto Miki Digital | Public Domain Mark |
-| `oda-teras.jpg` | [flickr](https://www.flickr.com/photos/96511847@N04/9200486973) | Foto Miki Digital | Public Domain Mark |
+| `oda-deluxe.jpg` | [wikimedia](https://commons.wikimedia.org/wiki/File:Bed_in_hotel_room_2.jpg) | Kurt Kaiser | CC0 |
+| `oda-teras.jpg` | [wikimedia](https://commons.wikimedia.org/wiki/File:Chadwick_Arboretum_(31124068706).jpg) | dankeck | CC0 |
 | `oda-standart.jpg` | [stocksnap](https://stocksnap.io/photo/modern-room-ORRHZ1VULX) | World Travel Adventures | CC0 |
-| `oda-banyo.jpg` | [flickr](https://www.flickr.com/photos/96511847@N04/9202908406) | Foto Miki Digital | Public Domain Mark |
+| `oda-banyo.jpg` | [wikimedia](https://commons.wikimedia.org/wiki/File:Phoenix_bathroom_Residence_Inn_Marriott_hotel_with_towels_and_shower.JPG) | Tomwsulcer | CC0 |
 | `oda-aile.jpg` | [flickr](https://www.flickr.com/photos/137050026@N05/22558458118) | wegodi | Public Domain Mark |
 | `oda-suit.jpg` | [flickr](https://www.flickr.com/photos/96511847@N04/9202944918) | Foto Miki Digital | Public Domain Mark |
 | `oda-klasik.jpg` | [flickr](https://www.flickr.com/photos/80223459@N05/17157015782) | YellowstoneNPS | Public Domain Mark |

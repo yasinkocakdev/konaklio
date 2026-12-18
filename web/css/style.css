@@ -979,6 +979,8 @@ a { text-underline-offset: .2em; transition: color .2s ease; }
 .rating-bar { display: grid; grid-template-columns: 7rem 1fr 2.2rem; align-items: center; gap: .75rem; font-size: .9rem; font-weight: 600; margin-bottom: .55rem; }
 .rating-bar .progress { height: .45rem; background: var(--k-sand-200); }
 .rating-bar .progress-bar { background: var(--k-sea); }
+/* Puan çubuklarının genişliği (CSP satır içi style'a izin vermediği için sınıfla) */
+.rating-94 { width: 94%; } .rating-96 { width: 96%; } .rating-91 { width: 91%; } .rating-86 { width: 86%; }
 
 /* Accordion (Sık sorulanlar) */
 .accordion { --bs-accordion-border-color: var(--k-line); --bs-accordion-active-bg: var(--k-sea-50); --bs-accordion-active-color: var(--k-ink); --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem var(--bs-focus-ring-color); --bs-accordion-border-radius: var(--k-radius); --bs-accordion-inner-border-radius: var(--k-radius); }

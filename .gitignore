@@ -12,3 +12,7 @@ node_modules/
 # Büyük ve gereksiz dosyalar repoya girmez
 docs/kitap.pdf
 *.pdf
+
+# Claude oturum notları (yalnızca yerelde kalır)
+CLAUDE.md
+PROGRESS.md
