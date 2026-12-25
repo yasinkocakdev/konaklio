@@ -170,7 +170,9 @@ yorumlar kurgusaldır; fotoğraflar temsilîdir. Logo ve 404 çizimi SVG olarak 
 | Dosya | Kaynak | Fotoğrafçı | Lisans |
 |---|---|---|---|
 | `hero-havuz.jpg` | [rawpixel](https://www.rawpixel.com/image/6031481/photo-image-public-domain-tropical-beach) | — | CC0 |
+| `paylasim.jpg` (`hero-havuz.jpg` kırpımı) | [rawpixel](https://www.rawpixel.com/image/6031481/photo-image-public-domain-tropical-beach) | — | CC0 |
 | `otel-lavanta-koyu.jpg` | [flickr](https://www.flickr.com/photos/132371669@N04/18417041079) | Ministry of East African Affairs, Commerce & Tourism | Public Domain Mark |
+| `paylasim-lavanta.jpg` (`otel-lavanta-koyu.jpg` kırpımı) | [flickr](https://www.flickr.com/photos/132371669@N04/18417041079) | Ministry of East African Affairs, Commerce & Tourism | Public Domain Mark |
 | `otel-mavi-liman.jpg` | [flickr](https://www.flickr.com/photos/92947007@N03/49216715618) | Luc Coekaerts from Tessenderlo | CC0 |
 | `otel-zeytin-bahcesi.jpg` | [flickr](https://www.flickr.com/photos/127378006@N08/17054506125) | hueriversideresort | CC0 |
 | `otel-kumsal.jpg` | [stocksnap](https://stocksnap.io/photo/beach-greece-WJD2JVGVRD) | Andrzej | CC0 |
