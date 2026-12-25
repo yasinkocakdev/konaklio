@@ -56,7 +56,7 @@ Ders kitabı: *Web Tabanlı Uygulama Geliştirme 11* (MEB), s. 1–163.
 | Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`) | s. 54, 72–76 | Tüm sayfalar |
 | Başlıklar, paragraf, listeler | s. 55–65 | Tüm sayfalar |
 | Tablolar | s. 66–69 | Müsaitlik tablosu, takvim, rezervasyon geçmişi |
-| `img` ve `alt` | s. 77–79 | Her resimde açıklayıcı `alt` |
+| `img` ve `alt` | s. 77–79 | Resimlerde açıklayıcı `alt`; panel tablosundaki süs amaçlı küçük resimlerde boş `alt` |
 | Bağlantılar: sayfa içi, sayfalar arası, e-posta | s. 85–90 | Otel detaydaki bölüm menüsü (`#odalar`), `mailto:`, `tel:` |
 | Form elemanları (`input`, `select`, `textarea`, `fieldset`, `legend`, date/number/email/tel) | s. 91–101 | Arama, filtre, rezervasyon, iletişim, profil formları |
 | Haricî CSS, seçiciler, sözde sınıf/eleman | s. 104–123 | `css/style.css`; `:hover`, `:focus-within`, `::before`, `::after` |
@@ -91,7 +91,7 @@ Ders kitabı: *Web Tabanlı Uygulama Geliştirme 11* (MEB), s. 1–163.
 ## Klasör yapısı
 
 ```
-Hotel_reservation/
+konaklio/
 ├── web/                     ← yayınlanan site (Cloudflare bu klasörü sunar)
 │   ├── index.html           Ana sayfa
 │   ├── hotels.html          Oteller
