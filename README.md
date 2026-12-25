@@ -73,7 +73,7 @@ Ders kitabı: *Web Tabanlı Uygulama Geliştirme 11* (MEB), s. 1–163.
 - **Resimler yalnızca `web/images` içinden**; internetten bağlantı yok.
 - JavaScript yazılmadı. Yalnızca Bootstrap'in kendi `bootstrap.bundle.min.js` dosyası (hamburger menü,
   açılır menü, carousel, accordion, modal, telefonda filtre paneli) kullanıldı.
-- Bütün sayfalar `html-validate` ile doğrulandı: **0 hata**.
+- Bütün sayfalar HTML standardı kurallarıyla doğrulandı: `npx html-validate --preset standard "web/*.html"`, **0 hata**.
 - Telefon (390 px), tablet (768 px) ve masaüstü (1440 px) genişliklerinde ekran görüntüsüyle kontrol edildi,
   yatay taşma yok.
 
