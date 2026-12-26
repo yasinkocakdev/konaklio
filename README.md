@@ -1,3 +1,5 @@
+<img src="docs/cover.png" alt="Konaklio: a hotel by the sea at dusk. If the light is on, the room is free" width="100%">
+
 # Konaklio
 
 The front end of a small hotel booking platform on the Mediterranean coast of Türkiye: search hotels, see which rooms are free, book, and follow your bookings.
