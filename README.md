@@ -56,7 +56,7 @@ Ders kitabı: *Web Tabanlı Uygulama Geliştirme 11* (MEB), s. 1–163.
 | Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `aside`, `footer`, `figure`) | s. 54, 72–76 | Tüm sayfalar |
 | Başlıklar, paragraf, listeler | s. 55–65 | Tüm sayfalar |
 | Tablolar | s. 66–69 | Müsaitlik tablosu, takvim, rezervasyon geçmişi |
-| `img` ve `alt` | s. 77–79 | Her resimde açıklayıcı `alt` |
+| `img` ve `alt` | s. 77–79 | Resimlerde açıklayıcı `alt`; panel tablosundaki süs amaçlı küçük resimlerde boş `alt` |
 | Bağlantılar: sayfa içi, sayfalar arası, e-posta | s. 85–90 | Otel detaydaki bölüm menüsü (`#odalar`), `mailto:`, `tel:` |
 | Form elemanları (`input`, `select`, `textarea`, `fieldset`, `legend`, date/number/email/tel) | s. 91–101 | Arama, filtre, rezervasyon, iletişim, profil formları |
 | Haricî CSS, seçiciler, sözde sınıf/eleman | s. 104–123 | `css/style.css`; `:hover`, `:focus-within`, `::before`, `::after` |
@@ -73,7 +73,7 @@ Ders kitabı: *Web Tabanlı Uygulama Geliştirme 11* (MEB), s. 1–163.
 - **Resimler yalnızca `web/images` içinden**; internetten bağlantı yok.
 - JavaScript yazılmadı. Yalnızca Bootstrap'in kendi `bootstrap.bundle.min.js` dosyası (hamburger menü,
   açılır menü, carousel, accordion, modal, telefonda filtre paneli) kullanıldı.
-- Bütün sayfalar `html-validate` ile doğrulandı: **0 hata**.
+- Bütün sayfalar HTML standardı kurallarıyla doğrulandı: `npx html-validate --preset standard "web/*.html"`, **0 hata**.
 - Telefon (390 px), tablet (768 px) ve masaüstü (1440 px) genişliklerinde ekran görüntüsüyle kontrol edildi,
   yatay taşma yok.
 
@@ -91,7 +91,7 @@ Ders kitabı: *Web Tabanlı Uygulama Geliştirme 11* (MEB), s. 1–163.
 ## Klasör yapısı
 
 ```
-Hotel_reservation/
+konaklio/
 ├── web/                     ← yayınlanan site (Cloudflare bu klasörü sunar)
 │   ├── index.html           Ana sayfa
 │   ├── hotels.html          Oteller
@@ -170,7 +170,9 @@ yorumlar kurgusaldır; fotoğraflar temsilîdir. Logo ve 404 çizimi SVG olarak 
 | Dosya | Kaynak | Fotoğrafçı | Lisans |
 |---|---|---|---|
 | `hero-havuz.jpg` | [rawpixel](https://www.rawpixel.com/image/6031481/photo-image-public-domain-tropical-beach) | — | CC0 |
+| `paylasim.jpg` (`hero-havuz.jpg` kırpımı) | [rawpixel](https://www.rawpixel.com/image/6031481/photo-image-public-domain-tropical-beach) | — | CC0 |
 | `otel-lavanta-koyu.jpg` | [flickr](https://www.flickr.com/photos/132371669@N04/18417041079) | Ministry of East African Affairs, Commerce & Tourism | Public Domain Mark |
+| `paylasim-lavanta.jpg` (`otel-lavanta-koyu.jpg` kırpımı) | [flickr](https://www.flickr.com/photos/132371669@N04/18417041079) | Ministry of East African Affairs, Commerce & Tourism | Public Domain Mark |
 | `otel-mavi-liman.jpg` | [flickr](https://www.flickr.com/photos/92947007@N03/49216715618) | Luc Coekaerts from Tessenderlo | CC0 |
 | `otel-zeytin-bahcesi.jpg` | [flickr](https://www.flickr.com/photos/127378006@N08/17054506125) | hueriversideresort | CC0 |
 | `otel-kumsal.jpg` | [stocksnap](https://stocksnap.io/photo/beach-greece-WJD2JVGVRD) | Andrzej | CC0 |

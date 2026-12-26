@@ -6,6 +6,8 @@
   "compatibility_date": "2026-12-01",
   // Site, workers.dev alt alan adında yayınlansın
   "workers_dev": true,
+  // PR önizlemesi ("wrangler preview") bu blok olmadan hata verir; boş kalması yeterli
+  "previews": {},
   "assets": {
     // Yayınlanacak klasör: sitenin tüm HTML, CSS, JS, font ve resimleri
     "directory": "./web",

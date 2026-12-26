@@ -104,7 +104,7 @@ Sunum yaklaşık 8–10 dakika. Her slayt için 2–3 cümle konuşmak yeterli. 
 ## Slayt: Teknik kurallar
 - Bootstrap, ikonlar, fontlar ve resimler **projenin içinde**. İnternet olmadan çalışır, CDN yok.
 - Her resimde `alt` metni var. Bütün bağlantılar göreli (`hotels.html`, `images/...`).
-- HTML doğrulama: 9 sayfada **0 hata** (`html-validate`).
+- HTML doğrulama: 9 sayfada **0 hata** (`html-validate`, `standard` kuralları).
 - VS Code: klasörü aç → `web/index.html` → *Open with Live Server*.
 - Yayın: GitHub → Cloudflare Workers (statik dosyalar, `web/` klasörü).
 
